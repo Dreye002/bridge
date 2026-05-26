@@ -1319,18 +1319,21 @@
     }
 
     const teamMembers = [
-      { name: 'David Reyes', title: 'CEO', bio: 'Pasadena native. 10+ years hands-on experience. Building on family legacy.' },
-      { name: 'Justin Eckhart', title: 'Sales & Growth', bio: 'UCLA grad. Drives growth & operations. Focused on excellence.' },
-      { name: 'Eric Ramirez', title: 'Production', bio: 'Oversees projects & crews. Ensures smooth execution & quality.' },
-      { name: 'Michael Padilla', title: 'Project Manager', bio: 'UCLA grad. Manages 100s of projects. Clear communication.' },
-      { name: 'Santiago Padilla', title: 'Project Manager', bio: 'Bilingual. Clear plans, honest timelines, daily updates.' }
+      { name: 'David Reyes', title: 'CEO', bio: 'Born and raised in Pasadena, David entered the roofing industry at his father’s side with over 10 years of hands-on work. He channels that same drive into helping his workers, community, and family.', img: '/images/team_david.jpg' },
+      { name: 'Justin Eckhart', title: 'Sales & Growth Leader', bio: 'Pasadena native and UCLA graduate driving Green Ladder’s sales performance and growth strategy. Committed to transparent communication, smooth timelines, and results homeowners feel proud of.', img: '/images/team_justin.jpg' },
+      { name: 'Michael Padilla', title: 'Project Manager', bio: 'UCLA grad with hundreds of projects managed across Southern California. Clear scope, clear schedule, professional crews, and daily oversight with photo documentation.', img: '/images/team_michael.jpg' },
+      { name: 'Josh Solis', title: 'Accounts Manager', bio: '6 years of hands-on experience across roofing, solar, and construction funding strategies. Specializes in custom homes, multi-family, and commercial assets.', img: '/images/team_joshua.jpg' },
+      { name: 'Justin Garcia', title: 'Project Manager', bio: 'Born and raised in Rancho Cucamonga. Your point person from first walkthrough to final nail. Treats every home like it’s on his own street.', img: '/images/team_justin_garcia.jpg' },
+      { name: 'Danny Montoya', title: 'Project Manager', bio: 'Born and raised in Northridge. The person who makes sense of it all for you. From first walkthrough to final inspection, breaking down what’s going on with your roof, real options, timeline, and budget. No jargon. No pressure.', img: '/images/team_danny.jpg' },
+      { name: 'Connor Guiltinan', title: 'Project Manager', bio: 'Glendale native. Runs projects the way he’d want one run on his own family’s home — proactive, organized, zero guesswork. Three steps ahead on weather, materials, and the small stuff. GAF Master Elite quality with a PM whose name you’ll remember.', img: '/images/team_connor.jpg' },
+      { name: 'Jesse Gonzalez', title: 'Inspector', bio: 'Second-generation roofer and lead inspector with 10+ years in the trade. Bilingual (English/Spanish). Catches what others miss — fire-rating, code, ventilation, flashing, structure.', img: '/images/team_jesse.jpg' }
     ];
 
     function loadTeam() {
       const grid = document.getElementById('team-grid');
       grid.innerHTML = teamMembers.map(m => `
         <div class="team-card">
-          <img src="https://via.placeholder.com/280x250?text=${m.name.replace(' ', '+')}" alt="${m.name}">
+          <img src="${m.img}" alt="${m.name}">
           <h3>${m.name}</h3>
           <p class="title">${m.title}</p>
           <p>${m.bio}</p>
