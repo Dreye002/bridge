@@ -1115,7 +1115,7 @@
   <section class="crew-section">
     <div class="crew-container">
       <div class="crew-photo">
-        <img src="https://via.placeholder.com/500x400?text=GLR+Crew+Team" alt="Green Ladder Roofing crew">
+        <img src="/images/crew_photo.png" alt="Green Ladder Roofing crew"
       </div>
       <div class="crew-text">
         <h3>Real Roofs. Real Crews. Real Numbers.</h3>
@@ -1151,35 +1151,35 @@
     <h2>Before & After</h2>
     <div class="gallery-carousel">
       <div class="gallery-item active">
-        <img src="https://via.placeholder.com/800x500?text=Shingle+Roof" alt="Project 1">
+        <img src="/images/project_shingle.png" alt="Project 1"
         <div class="gallery-item-info">
           <div class="gallery-item-type">Shingle Replacement • 3500 sqft</div>
           <div class="gallery-item-quote">"Exceptional work, ahead of schedule." — Robert C.</div>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="https://via.placeholder.com/800x500?text=Tile+Roof" alt="Project 2">
+        <img src="/images/project_tile.png" alt="Project 2"
         <div class="gallery-item-info">
           <div class="gallery-item-type">Tile Restoration • 2800 sqft</div>
           <div class="gallery-item-quote">"Professional, responsive, detail-oriented." — Jennifer L.</div>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="https://via.placeholder.com/800x500?text=Storm+Damage" alt="Project 3">
+        <img src="/images/project_storm.png" alt="Project 3"
         <div class="gallery-item-info">
           <div class="gallery-item-type">Storm Damage Repair • Insurance Claim</div>
           <div class="gallery-item-quote">"They handled everything without hassle." — Sarah T.</div>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="https://via.placeholder.com/800x500?text=Commercial" alt="Project 4">
+        <img src="/images/project_commercial.png" alt="Project 4"
         <div class="gallery-item-info">
           <div class="gallery-item-type">Commercial Roof • 5000 sqft</div>
           <div class="gallery-item-quote">"On time, to spec, professional." — Michael W.</div>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="https://via.placeholder.com/800x500?text=Complex+Roof" alt="Project 5">
+        <img src="/images/project_complex.png" alt="Project 5"
         <div class="gallery-item-info">
           <div class="gallery-item-type">Complex Pitched Roof • Multiple Angles</div>
           <div class="gallery-item-quote">"Outstanding craftsmanship & execution." — James A.</div>
@@ -1398,6 +1398,75 @@
     loadTeam();
     loadFAQ();
     updateGalleryDots(0);
+
+    // ════════════════════════════════════════════════════════════════════════
+    // AUTO-DETECT SQFT FROM ADDRESS (GOOGLE SOLAR + SATELLITE MEASUREMENTS)
+    // ════════════════════════════════════════════════════════════════════════
+    const addressInput = document.getElementById('address');
+    const sqftInput = document.getElementById('estimated_sqft');
+    const pitchInput = document.getElementById('roof_pitch');
+    
+    let detectionTimeout;
+    if (addressInput && sqftInput && pitchInput) {
+      addressInput.addEventListener('input', function() {
+        clearTimeout(detectionTimeout);
+        const address = this.value.trim();
+        
+        // Show loading state with border color
+        if (address.length > 10) {
+          this.style.borderColor = '#FFA500'; // orange = loading
+          
+          detectionTimeout = setTimeout(async () => {
+            try {
+              console.log('[🛰️ BRIDGE AUTO-DETECT] Querying Google Solar API for:', address);
+              const response = await fetch(`/api/geocode?address=${encodeURIComponent(address)}`);
+              const data = await response.json();
+              
+              if (data.success && data.sqft > 0) {
+                // ✅ SATELLITE DETECTED — AUTO-FILL
+                sqftInput.value = data.sqft;
+                pitchInput.value = data.pitch;
+                
+                addressInput.style.borderColor = '#28a745'; // green = success
+                console.log('✅ BRIDGE AUTO-DETECT SUCCESS');
+                console.log(`   Detected: ${data.sqft} sqft, ${data.pitch}° pitch`);
+                console.log(`   Satellite imagery: ${data.imagery_date || 'recent'} | ${data.segments_detected} roof segments`);
+                console.log(`   Location: ${data.lat.toFixed(4)}, ${data.lng.toFixed(4)} (${data.state})`);
+                
+                // Auto-clear status after 3 sec
+                setTimeout(() => {
+                  addressInput.style.borderColor = '';
+                }, 3000);
+              } else if (data.lat && data.lng) {
+                // ⚠️ GEOCODED BUT NO SATELLITE DATA
+                addressInput.style.borderColor = '#FFC107'; // yellow = partial
+                console.log('⚠️ BRIDGE AUTO-DETECT: Geocoded but satellite data unavailable — use manual entry');
+                setTimeout(() => {
+                  addressInput.style.borderColor = '';
+                }, 3000);
+              } else {
+                // ✗ FAILED
+                addressInput.style.borderColor = '#dc3545'; // red = failed
+                console.log('✗ BRIDGE AUTO-DETECT FAILED:', data.error);
+                setTimeout(() => {
+                  addressInput.style.borderColor = '';
+                }, 3000);
+              }
+            } catch (err) {
+              console.error('✗ BRIDGE AUTO-DETECT ERROR:', err.message);
+              addressInput.style.borderColor = '#dc3545';
+              setTimeout(() => {
+                addressInput.style.borderColor = '';
+              }, 3000);
+            }
+          }, 1200); // 1.2 sec debounce to avoid API hammering
+        }
+      });
+      
+      console.log('✅ BRIDGE V3: Google Solar auto-detection ARMED');
+    } else {
+      console.warn('⚠️ BRIDGE: Form fields not found (address/sqft/pitch)');
+    }
   </script>
 </body>
 </html>
