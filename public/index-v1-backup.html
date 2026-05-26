@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14532d">
+<title>BRIDGE — Get Your Roof Estimate — Green Ladder Roofing</title>
+<meta name="description" content="Skip the sales visit. Get an honest, transparent roof price online — powered by Google satellite imagery and AI. GAF Master Elite. Family-owned. Pasadena & San Gabriel Valley.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+<style>
+:root {
+  --green-900: #0a2e18;
+  --green-800: #14532d;
+  --green-700: #1a6a3a;
+  --green-600: #229c4e;
+  --green-100: #dcfce7;
+  --green-50:  #f0fdf4;
+  --gold:      #d4a72c;
+  --gold-50:   #fef9e7;
+  --orange:    #f97316;
+  --red:       #b91c1c;
+  --ink-900:   #0a0f12;
+  --ink-700:   #1e2a32;
+  --ink-500:   #5b6772;
+  --ink-300:   #9ca8b3;
+  --ink-100:   #e8ecef;
+  --bg:        #f6f8f6;
+  --card:      #ffffff;
+  --border:    #e3e7e3;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:    0 6px 24px rgba(15, 61, 34, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 61, 34, 0.14);
+  --shadow-xl: 0 30px 80px rgba(15, 61, 34, 0.20);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink-900);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/*  COMPACT HEADER STRIP                         */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.topbar {
+  background: white;
+  color: var(--ink-900);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  color: var(--ink-900);
+  text-transform: uppercase;
+}
+.brand-mark {
+  width: 32px; height: 32px;
+  background: var(--green-800);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-mark svg { stroke: var(--gold); }
+.brand .gold { color: var(--green-700); }
+.topbar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--green-800);
+  text-decoration: none;
+  background: var(--green-50);
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--green-100);
+  transition: all 0.15s;
+}
+.topbar-cta:hover { background: var(--green-100); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/*  HERO (compact, address-first)                */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero {
+  background: linear-gradient(180deg, #fafaf7 0%, #f4f4ee 100%);
+  color: var(--ink-900);
+  padding: 40px 20px 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 720px) {
+  .hero { padding: 28px 16px 80px; }
+}
+.hero::before { display: none; }
+.hero::after { display: none; }
+.hero > * { position: relative; z-index: 1; }
+
+.pill-tag {
+  display: inline-block;
+  background: rgba(212,167,44,0.95);
+  color: #1a1100;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(212,167,44,0.3);
+}
+
+h1.hero-title {
+  font-size: clamp(32px, 5.8vw, 54px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.02;
+  margin-bottom: 12px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--ink-900);
+}
+h1.hero-title .accent { color: var(--green-700); }
+.hero-title .strike { color: var(--ink-300); text-decoration: line-through; text-decoration-color: var(--ink-300); }
+.hero-sub {
+  font-size: clamp(15px, 1.7vw, 18px);
+  color: var(--ink-500);
+  max-width: 540px;
+  margin: 0 auto 22px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/*  HERO ACTION CARD (the killer feature)        */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+main {
+  max-width: 880px;
+  margin: -60px auto 50px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.action-card {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(15,61,34,0.06);
+  overflow: hidden;
+}
+
+/* ━━━ HERO ACTION (step 1) ━━━ */
+.hero-action {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 720px) { .hero-action { grid-template-columns: 1fr; } }
+
+.hero-form-side {
+  padding: 36px 32px 30px;
+}
+@media (max-width: 600px) { .hero-form-side { padding: 26px 22px; } }
+
+.hero-form-side h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin-bottom: 8px;
+  color: var(--ink-900);
+}
+.hero-form-side h2.s1-h2-secondary {
+  font-size: 16px;
+  margin-top: 22px;
+  margin-bottom: 4px;
+  color: var(--ink-700);
+  letter-spacing: -0.3px;
+}
+.hero-form-side p.s1-p-secondary {
+  font-size: 13px;
+  color: var(--ink-500);
+  margin-bottom: 14px;
+}
+
+/* Step 1 mini progress */
+.step1-mini-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.s1-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--green-700);
+  letter-spacing: 1px;
+  background: var(--green-50);
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.s1-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--ink-100);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.s1-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-700) 0%, var(--green-600) 100%);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.s1-pct {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green-700);
+  flex-shrink: 0;
+  min-width: 26px;
+  text-align: right;
+}
+
+/* Intent micro-commitment pills */
+.intent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ipill { position: relative; cursor: pointer; }
+.ipill input { position: absolute; opacity: 0; pointer-events: none; }
+.ipill > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 11px 13px;
+  border: 1.5px solid var(--ink-100);
+  border-radius: 12px;
+  background: white;
+  transition: all 0.15s;
+  height: 100%;
+}
+.ipill .i-ico { font-size: 18px; margin-bottom: 3px; }
+.ipill b {
+  font-size: 13px;
+  color: var(--ink-900);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+.ipill small {
+  font-size: 11px;
+  color: var(--ink-500);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.ipill input:checked + span {
+  border-color: var(--green-700);
+  background: var(--green-50);
+  box-shadow: 0 6px 16px rgba(34,156,78,0.18);
+}
+.ipill input:checked + span b { color: var(--green-800); }
+.ipill:hover > span { border-color: var(--green-700); }
+.hero-form-side p {
+  font-size: 14px;
+  color: var(--ink-500);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.addrwrap { position: relative; }
+.addrwrap::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6772' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0z'/><circle cx='12' cy='10' r='3'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.addrinput {
+  width: 100%;
+  padding: 20px 18px 20px 56px !important;
+  border: 2px solid var(--ink-100);
+  border-radius: 14px;
+  font-size: 17px !important;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--ink-900);
+  background: white;
+  transition: all 0.18s;
+  letter-spacing: -0.2px;
+}
+.addrinput::placeholder {
+  color: rgba(26,26,26,0.4);
+  font-weight: 500;
+}
+.addrinput:not(:focus):not(:placeholder-shown) {
+  border-color: var(--green-700);
+  background: var(--green-50);
+}
+.addrinput:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 5px rgba(34,156,78,0.13);
+}
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 100;
+  display: none;
+  box-shadow: var(--shadow-lg);
+}
+.suggestions.show { display: block; }
+.sg-item {
+  padding: 14px 18px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f5f3;
+  transition: background 0.12s;
+}
+.sg-item:last-child { border-bottom: none; }
+.sg-item:hover, .sg-item.focused { background: var(--green-50); }
+.sg-main { font-weight: 600; color: var(--ink-900); font-size: 14.5px; }
+.sg-sub { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
+
+.btn-cta {
+  width: 100%;
+  padding: 18px 24px;
+  background: linear-gradient(180deg, var(--green-600) 0%, var(--green-700) 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 30px rgba(34,156,78,0.35);
+  font-family: inherit;
+  margin-top: 14px;
+}
+.btn-cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(34,156,78,0.45);
+  background: linear-gradient(180deg, #2bb15c 0%, #1f7a44 100%);
+}
+.btn-cta:disabled { opacity: 0.7; cursor: not-allowed; transform: none; background: var(--green-800); }
+.btn-cta-sub {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-500);
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ━━━ MAP SIDE ━━━ */
+.hero-map-side {
+  background: #0a2e18;
+  position: relative;
+  min-height: 380px;
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  .hero-map-side { min-height: 280px; }
+}
+#heroMap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #1a3a25 0%, #0a2e18 100%);
+}
+.hero-map-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(20,83,45,0.0) 0%, rgba(20,83,45,0.35) 100%);
+}
+.hero-map-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.hero-map-caption .live-dot {
+  width: 8px; height: 8px;
+  background: #34d399;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulseDot 1.6s infinite;
+}
+@keyframes pulseDot { 50% { transform: scale(1.4); opacity: 0.6; } }
+
+.scanning-line {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #fbbf24 50%, transparent 100%);
+  box-shadow: 0 0 16px 4px rgba(251,191,36,0.6);
+  animation: scanY 3s ease-in-out infinite;
+  display: none;
+}
+.scanning .scanning-line { display: block; }
+@keyframes scanY {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ━━━ HERO SOCIAL (animated counter) ━━━ */
+.hero-social {
+  font-size: 13.5px;
+  color: var(--ink-500);
+  margin: 18px 0 0;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-social strong { color: var(--green-800); font-weight: 800; }
+.hero-social .users-icon { width: 18px; height: 18px; color: var(--green-700); }
+
+/* ━━━ HERO BADGES (minimal stat-bar style, no tacky tiles) ━━━ */
+.hero-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 920px;
+  margin: 32px auto 0;
+  align-items: center;
+}
+.hbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 0 24px;
+  position: relative;
+}
+.hbadge:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--ink-100);
+}
+.hbadge .hb-emblem {
+  width: auto;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+.hbadge .hb-emblem svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.hbadge .hb-text {
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--ink-500);
+}
+.hbadge .hb-text b {
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  display: block;
+  color: var(--ink-900);
+  font-size: 13px;
+}
+.hbadge .hb-text small {
+  font-size: 10.5px;
+  color: var(--ink-500);
+  font-weight: 500;
+  display: block;
+}
+@media (max-width: 700px) {
+  .hero-badges { flex-direction: row; flex-wrap: wrap; gap: 12px 0; }
+  .hbadge { padding: 0 16px; flex: 0 0 50%; justify-content: center; }
+  .hbadge:not(:last-child)::after { display: none; }
+  .hbadge .hb-emblem { height: 32px; }
+  .hbadge .hb-emblem svg { width: 28px; height: 28px; }
+}
+
+/* ━━━ VALUE PROPS STRIP (replacing old trust-strip) ━━━ */
+.value-props {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 18px;
+  padding: 22px 28px;
+  background: linear-gradient(180deg, #fafcfa 0%, white 100%);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 700px) { .value-props { grid-template-columns: repeat(2, 1fr); padding: 18px 18px; gap: 14px 12px; } }
+@media (max-width: 420px) { .value-props { grid-template-columns: 1fr; gap: 10px; } }
+.vp {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.vp-ico {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-50);
+  border-radius: 8px;
+  color: var(--green-700);
+}
+.vp > div { display: flex; flex-direction: column; min-width: 0; }
+.vp b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-900);
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+}
+.vp span {
+  font-size: 11.5px;
+  color: var(--ink-500);
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/*  STEP CONTAINER (for step 2, 3, 4, 5)         */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.progress {
+  display: flex;
+  padding: 18px 28px;
+  background: linear-gradient(180deg, #fafcfa 0%, #fff 100%);
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.pstep {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-300);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 6px 4px;
+  transition: color 0.2s;
+}
+.pstep .pnum {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink-100);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s;
+}
+.pstep.active { color: var(--green-800); }
+.pstep.active .pnum { background: var(--green-700); box-shadow: 0 0 0 4px rgba(34,156,78,0.18); }
+.pstep.done { color: var(--green-700); }
+.pstep.done .pnum { background: var(--green-700); }
+.pstep.done .pnum::before { content: '✓'; }
+.pstep.done .pnum span { display: none; }
+@media (max-width: 560px) { .pstep .ptext { display: none; } }
+
+.step-wrap { padding: 32px 32px; }
+@media (max-width: 600px) { .step-wrap { padding: 26px 20px; } }
+.step { display: none; }
+.step.active { display: block; animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.step h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+  color: var(--ink-900);
+  letter-spacing: -0.6px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.step-sub {
+  color: var(--ink-500);
+  font-size: 14.5px;
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/*  DETECTION CARD                               */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.detection {
+  background: linear-gradient(160deg, white 0%, var(--green-50) 100%);
+  border: 1.5px solid var(--green-100);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.detection.loading { border-color: var(--gold); background: linear-gradient(160deg, white 0%, var(--gold-50) 100%); }
+.dh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.dh .ico {
+  width: 44px; height: 44px;
+  background: var(--green-700);
+  border-radius: 12px;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(34,156,78,0.25);
+}
+.detection.loading .dh .ico { background: var(--gold); animation: pulseAndBob 1.4s infinite ease-in-out; }
+@keyframes pulseAndBob { 50% { transform: translateY(-3px); } }
+.dh .text { flex: 1; min-width: 0; }
+.dh .ttl { font-weight: 800; color: var(--green-800); font-size: 16px; letter-spacing: -0.2px; }
+.detection.loading .dh .ttl { color: #6a4a00; }
+.dh .sub { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
+.confidence-pill {
+  background: var(--green-100);
+  color: var(--green-800);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.dstats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.dstat {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.dstat .v { font-size: 20px; font-weight: 800; color: var(--green-800); letter-spacing: -0.5px; line-height: 1; }
+.dstat.loading .v { color: var(--gold); }
+.dstat .k { font-size: 10px; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-top: 5px; }
+
+#detectionMap {
+  height: 320px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #1a3a25;
+  margin-bottom: 12px;
+}
+
+.dprop {
+  background: white;
+  border-radius: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-700);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.dprop b { color: var(--green-800); font-weight: 700; }
+
+.edit-link {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+.edit-link a {
+  color: var(--ink-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.edit-link a:hover { color: var(--green-700); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/*  FORM FIELDS                                  */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.field { margin-bottom: 22px; }
+.field label.lbl {
+  display: block;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+  color: var(--ink-700);
+  letter-spacing: -0.1px;
+}
+.field label.lbl .req { color: var(--red); }
+.field .hint {
+  font-size: 12.5px;
+  color: var(--ink-500);
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.field .hint.detected { color: var(--green-700); font-weight: 600; }
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--ink-100);
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-family: inherit;
+  color: var(--ink-900);
+  background: white;
+  transition: all 0.18s;
+  font-weight: 500;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 4px rgba(34,156,78,0.12);
+}
+.field textarea { resize: vertical; min-height: 100px; line-height: 1.55; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 540px) { .row { grid-template-columns: 1fr; gap: 10px; } }
+
+/* ━━━ MATERIAL PICKER ━━━ */
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 560px) { .material-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+.mcard { position: relative; cursor: pointer; }
+.mcard input { position: absolute; opacity: 0; pointer-events: none; }
+.mcard .box {
+  border: 2px solid var(--ink-100);
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.mcard .box::after {
+  content: '';
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 26px; height: 26px;
+  background: white;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+.mcard input:checked + .box {
+  border-color: var(--green-700);
+  box-shadow: 0 14px 36px rgba(34,156,78,0.28);
+  transform: translateY(-4px) scale(1.02);
+}
+.mcard input:checked + .box::after {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  content: '✓';
+  color: white;
+  font-weight: 800;
+  text-align: center;
+  line-height: 22px;
+  font-size: 15px;
+}
+.mcard .photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  background-color: #f0f2f0;
+  position: relative;
+}
+.mcard .photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.18) 100%);
+}
+.mcard .unknown-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, #eef1f3 0%, #c8d0d8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: rgba(0,0,0,0.3);
+  font-weight: 800;
+}
+.mcard .info {
+  padding: 11px 12px;
+  text-align: center;
+  background: white;
+}
+.mcard .name { font-weight: 700; font-size: 13.5px; color: var(--ink-900); letter-spacing: -0.1px; }
+.mcard .desc { font-size: 11.5px; color: var(--ink-500); margin-top: 3px; }
+.mcard:hover .box { transform: translateY(-2px); border-color: var(--green-700); }
+
+/* ━━━ PROP TYPE ━━━ */
+.proptype-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 540px) { .proptype-grid { grid-template-columns: repeat(4, 1fr); } }
+.proptype { position: relative; cursor: pointer; }
+.proptype input { position: absolute; opacity: 0; pointer-events: none; }
+.proptype .box {
+  padding: 16px 12px;
+  border: 1.5px solid var(--ink-100);
+  border-radius: 12px;
+  background: white;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-500);
+  transition: all 0.15s;
+}
+.proptype .ico { font-size: 26px; display: block; margin-bottom: 6px; }
+.proptype input:checked + .box {
+  border-color: var(--green-700);
+  background: var(--green-50);
+  color: var(--green-800);
+  font-weight: 700;
+}
+
+/* ━━━ PILLS ━━━ */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { position: relative; cursor: pointer; }
+.pills label input { position: absolute; opacity: 0; pointer-events: none; }
+.pills label span {
+  display: block; padding: 11px 18px;
+  border: 1.5px solid var(--ink-100); border-radius: 999px;
+  font-size: 14px; font-weight: 600; background: white;
+  color: var(--ink-700); transition: all 0.15s;
+}
+.pills label input:checked + span {
+  background: var(--green-700); border-color: var(--green-700); color: white;
+  box-shadow: 0 6px 16px rgba(34,156,78,0.22);
+}
+.pills label:hover span { border-color: var(--green-700); }
+
+/* ━━━ VOICE ━━━ */
+.voice-wrap { position: relative; }
+.voice-btn {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1.5px solid var(--ink-100);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.15s;
+}
+.voice-btn:hover { border-color: var(--green-700); background: var(--green-50); }
+.voice-btn.recording {
+  background: var(--red); border-color: var(--red); color: white;
+  animation: pulseRec 1.2s infinite;
+}
+@keyframes pulseRec {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185,28,28,0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(185,28,28,0); }
+}
+
+/* ━━━ PROGRESSIVE DISCLOSURE ━━━ */
+.disclose-toggle {
+  background: none;
+  border: 1.5px dashed var(--ink-100);
+  border-radius: 12px;
+  padding: 14px 18px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-500);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  margin-bottom: 20px;
+}
+.disclose-toggle:hover { border-color: var(--green-700); color: var(--green-700); background: var(--green-50); }
+.disclose-toggle .chevron { transition: transform 0.25s; display: inline-block; }
+.disclose-toggle.open .chevron { transform: rotate(180deg); }
+.disclose-content { display: none; }
+.disclose-content.open { display: block; animation: slideDown 0.3s ease; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ━━━ PHOTOS ━━━ */
+.photodrop {
+  border: 2px dashed var(--ink-100);
+  border-radius: 14px;
+  padding: 26px 18px;
+  text-align: center;
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.photodrop:hover { border-color: var(--green-700); background: var(--green-50); }
+.photodrop input { display: none; }
+.photodrop .ico { font-size: 32px; margin-bottom: 6px; display: block; }
+.photodrop .label { font-weight: 700; color: var(--ink-900); margin-bottom: 3px; font-size: 14px; }
+.photodrop .hint { font-size: 12.5px; color: var(--ink-500); }
+.photopreviews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  width: 100%;
+  position: relative;
+}
+.photopreviews:empty { margin-top: 0; }
+.ppreview {
+  position: relative;
+  width: 72px; height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.ppreview img { width: 100%; height: 100%; object-fit: cover; }
+.ppreview .rm {
+  position: absolute;
+  top: 3px; right: 3px;
+  width: 20px; height: 20px;
+  background: rgba(0,0,0,0.7);
+  color: white; border: none;
+  border-radius: 50%; cursor: pointer;
+  font-size: 12px;
+}
+.ppreview.analyzing::after { content: '⚡'; position: absolute; bottom: 3px; left: 3px; background: var(--gold); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.ppreview.analyzed::after { content: '✓'; position: absolute; bottom: 3px; left: 3px; background: var(--green-700); color: white; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 12px; font-weight: 700; }
+
+/* ━━━ NAV ━━━ */
+.nav-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+button.btn-primary {
+  flex: 1;
+  padding: 16px 24px;
+  background: linear-gradient(180deg, var(--green-600) 0%, var(--green-700) 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 26px rgba(34,156,78,0.30);
+  font-family: inherit;
+}
+button.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(34,156,78,0.40);
+}
+button.btn-primary:disabled { opacity: 0.5; cursor: wait; }
+button.btn-back {
+  padding: 16px 22px;
+  background: white;
+  color: var(--ink-700);
+  border: 1.5px solid var(--ink-100);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+button.btn-back:hover { background: var(--bg); }
+.disclaimer { text-align: center; font-size: 12px; color: var(--ink-300); margin-top: 14px; line-height: 1.5; padding: 0 16px; }
+
+/* ━━━ LOADING ━━━ */
+.loading-screen { text-align: center; padding: 36px 20px; min-height: 320px; }
+.loading-icon { font-size: 64px; margin-bottom: 18px; animation: float 2.2s ease-in-out infinite; display: inline-block; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+.loading-status { font-size: 21px; font-weight: 800; color: var(--green-800); margin-bottom: 8px; letter-spacing: -0.4px; }
+.loading-detail { font-size: 14px; color: var(--ink-500); }
+.loading-bar { margin: 26px auto; max-width: 320px; height: 8px; background: var(--ink-100); border-radius: 999px; overflow: hidden; }
+.loading-bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-700), var(--gold)); width: 0; transition: width 0.6s ease; border-radius: 999px; }
+
+/* ━━━ RESULT ━━━ */
+.result-hero {
+  background: linear-gradient(160deg, var(--green-50) 0%, #f8fcec 100%);
+  border-radius: 18px;
+  padding: 26px 22px;
+  margin-bottom: 22px;
+  text-align: center;
+  border: 1px solid var(--green-100);
+}
+.result-hero h2 { font-size: 24px; color: var(--green-800); margin-bottom: 6px; letter-spacing: -0.5px; }
+.result-hero p { color: var(--ink-500); font-size: 14.5px; }
+.storm-alert {
+  background: var(--gold-50);
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: #6a4a00;
+  line-height: 1.55;
+}
+.storm-alert strong { color: #3d2900; font-weight: 800; }
+
+/* ━━━ PREMIUM TIER CARDS (V19) ━━━ */
+.tier-cards { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
+@media (min-width: 760px) { .tier-cards { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+.tier-monthly { font-size: 38px; font-weight: 900; color: var(--green-800); letter-spacing: -1.5px; line-height: 1; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+.tier-monthly small { font-size: 15px; color: var(--ink-500); font-weight: 600; letter-spacing: 0; }
+.tier-total { font-size: 13px; color: var(--ink-500); font-weight: 600; margin-bottom: 4px; }
+.tier-total b { color: var(--ink-900); font-weight: 800; font-variant-numeric: tabular-nums; }
+.tier-pricerange-small { font-size: 11.5px; color: var(--ink-300); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.tier-card {
+  background: white;
+  border: 2px solid var(--ink-100);
+  border-radius: 16px;
+  padding: 24px 20px;
+  position: relative;
+}
+.tier-card.recommended {
+  border-color: var(--green-700);
+  box-shadow: 0 12px 36px rgba(34,156,78,0.18);
+}
+.tier-card.recommended::before {
+  content: '65% OF YOUR NEIGHBORS CHOOSE THIS';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green-800);
+  color: white;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 999px;
+  letter-spacing: 0.6px;
+  box-shadow: 0 6px 16px rgba(11,55,28,0.28);
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .tier-card.recommended::before {
+    content: '65% CHOOSE THIS';
+    font-size: 10px;
+    padding: 5px 12px;
+  }
+}
+.tier-name { font-size: 12px; font-weight: 800; color: var(--green-700); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+.tier-price { font-size: 34px; font-weight: 800; color: var(--ink-900); letter-spacing: -1.2px; line-height: 1; margin-bottom: 4px; }
+.tier-pricerange { font-size: 12.5px; color: var(--ink-300); margin-bottom: 16px; }
+.tier-desc { font-size: 13.5px; color: var(--ink-500); line-height: 1.5; margin-bottom: 16px; }
+/* Grouped scope-of-work sections (V23 — Epic-level detail) */
+.tier-group { margin-bottom: 14px; }
+.tier-group:last-of-type { margin-bottom: 16px; }
+.tier-group-head {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--green-800);
+  padding: 7px 0 6px;
+  border-bottom: 1.5px solid var(--green-50);
+  margin-bottom: 8px;
+}
+.tier-card.recommended .tier-group-head { color: var(--green-800); border-bottom-color: var(--green-100); }
+.tier-features { list-style: none; font-size: 12.5px; color: var(--ink-700); margin-bottom: 0; padding: 0; }
+.tier-features li {
+  padding: 5px 0 5px 22px;
+  position: relative;
+  line-height: 1.5;
+  display: block;
+}
+.tier-features li b { font-weight: 700; color: var(--ink-900); }
+.tier-features li::before {
+  content: '✓';
+  color: var(--green-700);
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-size: 14px;
+}
+.tier-card { display: flex; flex-direction: column; }
+.tier-cta {
+  background: white;
+  border: 1.5px solid var(--green-700);
+  text-align: center;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--green-800);
+  font-weight: 700;
+  margin-top: auto;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tier-cta:hover { background: var(--green-50); }
+.tier-card.recommended .tier-cta { background: var(--green-700); color: white; border-color: var(--green-700); }
+.tier-card.recommended .tier-cta:hover { background: var(--green-800); }
+
+.narrative {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 14.5px;
+  color: var(--ink-700);
+}
+.next-steps {
+  background: var(--green-700);
+  color: white;
+  border-radius: 14px;
+  padding: 26px;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(34,156,78,0.22);
+}
+.next-steps strong { display: block; font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+.next-steps small { display: block; margin-top: 10px; font-size: 12.5px; opacity: 0.92; }
+.next-steps a { color: white; text-decoration: underline; font-weight: 700; }
+
+/* ━━━ COMPARE (compressed) ━━━ */
+.compare {
+  max-width: 880px;
+  margin: 50px auto 0;
+  padding: 0 16px;
+}
+.compare h3 { text-align: center; font-size: 22px; margin-bottom: 22px; color: var(--ink-900); letter-spacing: -0.5px; font-weight: 800; }
+.compare-table {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.crow {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  align-items: center;
+}
+.crow:last-child { border-bottom: none; }
+.crow.head { background: linear-gradient(180deg, var(--bg) 0%, #fff 100%); font-weight: 800; }
+.crow.head .traditional { color: var(--red); }
+.crow.head .us { color: var(--green-700); }
+.crow .label { font-weight: 700; color: var(--ink-900); }
+.crow .traditional { color: var(--ink-500); }
+.crow .us { color: var(--green-800); font-weight: 600; }
+.crow .us::before { content: '✓ '; color: var(--green-700); font-weight: 800; }
+.crow .traditional::before { content: '✗ '; color: var(--red); font-weight: 800; }
+
+footer {
+  text-align: center;
+  padding: 40px 20px 28px;
+  font-size: 12.5px;
+  color: var(--ink-500);
+  max-width: 880px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+footer a { color: var(--green-700); text-decoration: none; font-weight: 600; }
+
+/* ━━━ 3D ROOF VIEWER ━━━ */
+#threeViewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #1a3a25 0%, #0a2e18 100%);
+  display: none;
+  cursor: grab;
+}
+#threeViewer:active { cursor: grabbing; }
+.three-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid var(--border);
+  color: var(--ink-900);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: none;
+  font-family: inherit;
+}
+.three-toggle.show { display: inline-flex; align-items: center; gap: 6px; }
+.three-toggle:hover { background: white; transform: translateY(-1px); }
+.three-label {
+  position: absolute;
+  bottom: 56px;
+  left: 14px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  display: none;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+.three-label.show { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ━━━ DAMAGE SCAN CARD ━━━ */
+.damage-card {
+  background: linear-gradient(160deg, #fff8f0 0%, #ffeed6 100%);
+  border: 1.5px solid #ffd9a3;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+.damage-card.good {
+  background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%);
+  border-color: var(--green-100);
+}
+.damage-card.loading {
+  background: linear-gradient(160deg, #f8fafc 0%, #f1f5f9 100%);
+  border-color: var(--ink-100);
+}
+.damage-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.damage-head .ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c45a00;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.damage-card.good .damage-head .ico { color: var(--green-700); }
+.damage-card.loading .damage-head .ico { color: var(--ink-500); animation: spin 1.5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.damage-head .text { flex: 1; min-width: 0; }
+.damage-head .ttl {
+  font-weight: 800;
+  color: var(--ink-900);
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+.damage-head .sub { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
+.damage-issues {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.damage-issue {
+  background: white;
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+.damage-issue .sev {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 900;
+  margin-top: 1px;
+}
+.damage-issue.high .sev { background: #fee2e2; color: var(--red); }
+.damage-issue.medium .sev { background: #fff7ed; color: #c45a00; }
+.damage-issue.low .sev { background: #f0fdf4; color: var(--green-700); }
+.damage-issue .area { font-weight: 700; color: var(--ink-900); text-transform: capitalize; }
+.damage-issue .desc { color: var(--ink-500); font-weight: 500; margin-top: 1px; }
+
+/* ━━━ ZIP / NEIGHBORHOOD INTEL CARD ━━━ */
+.zip-card {
+  background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.zip-card.fire { background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 100%); border-color: #fdba74; }
+.zip-card .zip-ico { flex-shrink: 0; color: #0369a1; }
+.zip-card.fire .zip-ico { color: #c45a00; }
+.zip-card .zip-text { flex: 1; color: var(--ink-700); line-height: 1.45; }
+.zip-card .zip-text b { color: var(--ink-900); font-weight: 800; }
+
+/* ━━━ FINANCING WIDGET (on result) ━━━ */
+.financing {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.financing-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  color: var(--ink-900);
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+.financing-head .ico { color: var(--green-700); }
+.financing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 600px) { .financing-grid { grid-template-columns: repeat(2, 1fr); } }
+.fin-opt {
+  background: var(--bg);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.fin-opt.selected { background: var(--green-50); border-color: var(--green-700); }
+.fin-opt .fin-amt { font-size: 18px; font-weight: 800; color: var(--green-800); letter-spacing: -0.4px; }
+.fin-opt .fin-amt small { font-size: 11px; color: var(--ink-500); font-weight: 600; }
+.fin-opt .fin-term { font-size: 10.5px; color: var(--ink-500); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+.financing-note { font-size: 11px; color: var(--ink-300); margin-top: 10px; text-align: center; }
+
+/* ━━━ VIDEO TESTIMONIALS ━━━ */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 22px 28px 0;
+}
+@media (max-width: 800px) { .videos { grid-template-columns: 1fr; padding: 18px 18px 0; } }
+.video-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--ink-100);
+  aspect-ratio: 9 / 13;
+  transition: transform 0.2s;
+  box-shadow: var(--shadow);
+}
+.video-card:hover { transform: translateY(-3px); }
+.video-card .v-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-card .v-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65) 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  color: white;
+  pointer-events: none;
+}
+.video-card .v-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-800);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.video-card:hover .v-play { transform: translate(-50%, -50%) scale(1.08); }
+.video-card .v-name { font-weight: 800; font-size: 14px; letter-spacing: -0.2px; }
+.video-card .v-meta { font-size: 11.5px; opacity: 0.85; margin-top: 2px; font-weight: 500; }
+.video-card .v-stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; margin-bottom: 4px; }
+
+/* ━━━ LIVE PRICE BUILDER ━━━ */
+.price-builder {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.pb-head {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink-900);
+  letter-spacing: -0.2px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pb-head .ico { color: var(--green-700); }
+.pb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pb-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink-100);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pb-opt:hover { border-color: var(--green-700); background: var(--bg); }
+.pb-opt input { accent-color: var(--green-700); flex-shrink: 0; }
+.pb-opt-label { flex: 1; min-width: 0; }
+.pb-opt-label b { display: block; font-weight: 700; color: var(--ink-900); font-size: 13.5px; }
+.pb-opt-label span { display: block; font-size: 11.5px; color: var(--ink-500); margin-top: 1px; }
+.pb-opt-price {
+  font-weight: 800;
+  color: var(--green-700);
+  font-size: 14px;
+  flex-shrink: 0;
+  letter-spacing: -0.3px;
+  font-variant-numeric: tabular-nums;
+}
+.pb-total {
+  border-top: 1.5px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.pb-total-lbl { font-size: 13px; color: var(--ink-500); font-weight: 600; }
+.pb-total-amt {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--green-800);
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+.pb-total-amt.bump { animation: priceBump 0.4s ease; }
+@keyframes priceBump { 50% { transform: scale(1.08); color: var(--gold); } }
+
+/* ━━━ VALUE STACK BAR + GUARANTEES (V19) ━━━ */
+.value-stack-bar {
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.vsb-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--green-900);
+  line-height: 1.5;
+}
+.vsb-head svg { color: var(--green-700); flex-shrink: 0; }
+.vsb-head b { font-weight: 800; color: var(--green-800); }
+
+.guarantees {
+  background: white;
+  border: 1.5px solid var(--green-100);
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--ink-900);
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+  font-weight: 700;
+}
+.g-head svg { color: var(--green-700); }
+.g-head b { color: var(--green-800); font-weight: 900; }
+.g-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) { .g-grid { grid-template-columns: repeat(2, 1fr); } }
+.g-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--ink-100);
+}
+.g-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green-700);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+}
+.g-body { flex: 1; min-width: 0; }
+.g-ttl { font-weight: 800; color: var(--ink-900); font-size: 13.5px; letter-spacing: -0.2px; margin-bottom: 3px; }
+.g-desc { font-size: 12px; color: var(--ink-500); line-height: 1.5; }
+.g-desc b { color: var(--ink-900); font-weight: 700; }
+
+/* ━━━ COMPARE TABLE — GLR DIFFERENCE ━━━ */
+.compare-sub {
+  text-align: center;
+  color: var(--ink-500);
+  font-style: italic;
+  font-size: 14px;
+  margin: -8px 0 18px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+.crow .us b { color: var(--green-800); font-weight: 800; }
+.crow .us small { display: block; color: var(--ink-500); font-style: normal; font-weight: 500; font-size: 11.5px; margin-top: 1px; }
+
+/* ━━━ BRIDGE BRANDING (V22) ━━━ */
+.brand-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+  filter: brightness(1.05);
+}
+@media (max-width: 540px) {
+  .brand-logo { height: 24px; }
+}
+.bridge-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--green-900);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-left: 10px;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+.brand { display: flex; align-items: center; gap: 0; }
+
+/* Pricing-lock disclaimer banner */
+.pricing-lock-note {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--ink-500);
+  line-height: 1.55;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.pricing-lock-note svg { color: var(--ink-300); flex-shrink: 0; margin-top: 1px; }
+.pricing-lock-note b { color: var(--ink-700); font-weight: 700; }
+
+/* Real logo badges in hero (replace placeholder SVGs) */
+.hbadge .hb-real-logo {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.hbadge .hb-real-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.hbadge .hb-logo-wide { width: 90px; height: 40px; }
+@media (max-width: 540px) {
+  .hbadge .hb-real-logo { width: 46px; height: 46px; }
+  .hbadge .hb-logo-wide { width: 74px; height: 32px; }
+}
+.bbb-sub-short { display: none; }
+@media (max-width: 540px) {
+  .bbb-sub-full { display: none; }
+  .bbb-sub-short { display: block; }
+}
+/* Lock all hero badges to the same vertical alignment */
+.hero-badges { align-items: center; }
+.hbadge { align-items: center; min-height: 56px; }
+@media (max-width: 540px) {
+  .hbadge .hb-text small { font-size: 9.5px; line-height: 1.25; }
+  .hbadge .hb-text b { font-size: 11.5px; }
+}
+
+/* ━━━ FINANCE VP highlight ━━━ */
+.vp.vp-finance { position: relative; }
+.vp.vp-finance b { color: var(--green-800); }
+.vp.vp-finance span { color: var(--green-700); font-weight: 600; }
+
+/* ━━━ OLD FINANCING ATTENTION MAGNET CSS (still loaded but unused now) ━━━ */
+.fin-magnet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #fdfcf7;
+  border: 1.5px solid #ebe8d8;
+  border-radius: 12px;
+  padding: 13px 16px 13px 20px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.fin-magnet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--green-700);
+}
+.fin-magnet-left { flex: 1; min-width: 0; }
+.fin-magnet-amt {
+  font-size: 14.5px;
+  color: var(--ink-700);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+}
+.fin-magnet-amt b {
+  font-size: 28px;
+  color: var(--green-800);
+  font-weight: 900;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 1px;
+}
+.fin-magnet-amt span {
+  font-size: 14px;
+  color: var(--ink-500);
+  font-weight: 600;
+  margin-left: 2px;
+}
+.fin-magnet-sub {
+  font-size: 11px;
+  color: var(--ink-500);
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  margin-top: 3px;
+}
+.fin-magnet-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.fin-magnet-flag {
+  background: white;
+  border: 1px solid var(--green-100);
+  color: var(--green-800);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fin-magnet-flag svg { color: var(--green-700); }
+.fin-magnet-detail {
+  font-size: 10.5px;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+@media (max-width: 540px) {
+  .fin-magnet { padding: 12px 13px 12px 16px; gap: 10px; }
+  .fin-magnet-amt b { font-size: 24px; }
+  .fin-magnet-amt { font-size: 13.5px; }
+  .fin-magnet-sub { font-size: 10px; line-height: 1.45; }
+  .fin-magnet-flag { font-size: 10px; padding: 3px 8px; }
+}
+
+/* Leaflet attribution clean-up */
+.leaflet-control-attribution { font-size: 9px !important; opacity: 0.7; }
+.leaflet-bottom.leaflet-right .leaflet-control-zoom { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ━━━ COMPACT TOPBAR — BRIDGE BY GREEN LADDER ━━━ -->
+<div class="topbar">
+  <div class="brand">
+    <img src="/img/glr-logo.png" alt="Green Ladder Roofing" class="brand-logo"/>
+    <span class="bridge-badge">BRIDGE</span>
+  </div>
+  <a href="tel:6262575714" class="topbar-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>&nbsp;(626) 257-5714</a>
+</div>
+
+<!-- ━━━ HERO (compact) ━━━ -->
+<header class="hero">
+  <h1 class="hero-title">Your roof price <span style="white-space:nowrap;">in <span class="accent">30 seconds</span>.</span></h1>
+  <p class="hero-sub">Skip the sales visit. Get 3 honest price options emailed instantly.</p>
+  <div class="hero-badges">
+    <!-- GAF Master Elite (real cert thumbnail) -->
+    <div class="hbadge">
+      <span class="hb-real-logo">
+        <img src="/img/badges/gaf-master-elite.png" alt="GAF Master Elite" loading="lazy"/>
+      </span>
+      <span class="hb-text"><b>GAF Master Elite®</b><small>Top 3% of US contractors</small></span>
+    </div>
+    <!-- NRCA Member -->
+    <div class="hbadge">
+      <span class="hb-real-logo">
+        <img src="/img/badges/nrca-member.png" alt="NRCA Member" loading="lazy"/>
+      </span>
+      <span class="hb-text"><b>NRCA Member</b><small>National Roofing Contractors Assoc.</small></span>
+    </div>
+    <!-- Google 4.9 -->
+    <div class="hbadge">
+      <span class="hb-emblem">
+        <svg viewBox="0 0 32 32">
+          <path d="M28.5 16.3c0-.9-.1-1.8-.2-2.6H16v5h7c-.3 1.6-1.2 3-2.6 3.9v3.3h4.2c2.5-2.3 3.9-5.6 3.9-9.6z" fill="#4285F4"/>
+          <path d="M16 29c3.5 0 6.5-1.2 8.7-3.1l-4.2-3.3c-1.2.8-2.7 1.3-4.5 1.3-3.4 0-6.3-2.3-7.3-5.4H4.3v3.4C6.5 26.1 11 29 16 29z" fill="#34A853"/>
+          <path d="M8.7 18.5c-.3-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5v-3.4H4.3C3.5 11.7 3 13.8 3 16s.5 4.3 1.3 5.9l4.4-3.4z" fill="#FBBC05"/>
+          <path d="M16 8.1c1.9 0 3.6.7 5 1.9l3.7-3.7C22.5 4.4 19.5 3 16 3 11 3 6.5 5.9 4.3 10.1l4.4 3.4c1-3.1 3.9-5.4 7.3-5.4z" fill="#EA4335"/>
+        </svg>
+      </span>
+      <span class="hb-text"><b>4.9 ★ Google</b><small>Verified reviews</small></span>
+    </div>
+    <!-- BBB Accredited Business (real horizontal badge) -->
+    <div class="hbadge hbadge-wide">
+      <span class="hb-real-logo hb-logo-wide">
+        <img src="/img/badges/bbb-accredited.png" alt="BBB Accredited Business" loading="lazy"/>
+      </span>
+      <span class="hb-text"><b>A+ Rating</b><small class="bbb-sub-full">Better Business Bureau</small><small class="bbb-sub-short">Accredited Business</small></span>
+    </div>
+    <!-- Licensed Shield -->
+    <div class="hbadge">
+      <span class="hb-emblem">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 5 L33 9 V20 C33 28 20 35 20 35 C20 35 7 28 7 20 V9 Z" fill="#14532d" stroke="#14532d" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M14 20 L18 24 L26 16" stroke="#d4a72c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </span>
+      <span class="hb-text"><b>Licensed &amp; Insured</b><small>CA Lic. #1077296</small></span>
+    </div>
+  </div>
+  <p class="hero-social">
+    <svg class="users-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span><strong id="counterHero">2,914</strong> homeowners got their roof price this month</span>
+  </p>
+</header>
+
+<main>
+
+  <!-- ━━━ STEP 1: ADDRESS + LIVE MAP (HERO ACTION) ━━━ -->
+  <div class="action-card" id="step1Container">
+    <div class="step active" data-step="1">
+      <div class="hero-action">
+        <div class="hero-form-side">
+          <div class="step1-mini-progress">
+            <span class="s1-badge">STEP 1 OF 3</span>
+            <div class="s1-bar"><div class="s1-bar-fill" style="width: 33%;"></div></div>
+            <span class="s1-pct">33%</span>
+          </div>
+
+          <h2>Enter your address to find your roof</h2>
+          <p>We'll measure it from satellite imagery and email you 3 honest price options. No phone call needed.</p>
+
+          <div class="intent-grid" id="intentGrid" style="display:none;">
+            <label class="ipill"><input type="radio" name="intent" value="active_leak"><span><span class="i-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e6cc7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c-4 5-7 8.5-7 12a7 7 0 0 0 14 0c0-3.5-3-7-7-12z"/></svg></span><b>Active leak</b><small>Stop water damage now</small></span></label>
+            <label class="ipill"><input type="radio" name="intent" value="storm_insurance"><span><span class="i-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b6772" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><polyline points="13 11 9 17 15 17 11 23"/></svg></span><b>Storm / insurance</b><small>We handle the claim</small></span></label>
+            <label class="ipill"><input type="radio" name="intent" value="aging_roof"><span><span class="i-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><b>Old roof, planning</b><small>Get ahead of failure</small></span></label>
+            <label class="ipill"><input type="radio" name="intent" value="just_curious"><span><span class="i-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b6772" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg></span><b>Just want a price</b><small>No commitment</small></span></label>
+          </div>
+
+
+
+          <div class="field" style="margin-bottom:0;">
+            <div class="addrwrap">
+              <input type="text" id="addressInput" class="addrinput" required placeholder="123 Main St, Pasadena, CA…" autocomplete="off">
+              <div class="suggestions" id="suggestions"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-cta" id="step1Next" disabled>
+            <span id="step1NextLabel">See My Roof →</span>
+          </button>
+          <div class="btn-cta-sub">Free • No sales visit • Takes 30 seconds</div>
+        </div>
+
+        <div class="hero-map-side" id="heroMapSide">
+          <div id="heroMap"></div>
+          <div id="threeViewer"></div>
+          <button type="button" class="three-toggle" id="threeToggle" title="Toggle 3D view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span id="threeToggleLabel">3D View</span>
+          </button>
+          <div class="three-label" id="threeLabel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Drag to rotate • scroll to zoom
+          </div>
+          <div class="scanning-line"></div>
+          <div class="hero-map-overlay"></div>
+          <div class="hero-map-caption" id="heroMapCaption">
+            <span class="live-dot"></span>
+            <span>← Type your address to see YOUR roof</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detection card appears below once address picked -->
+      <div id="detectionPanel" style="padding: 0 32px 6px;"></div>
+      <div id="damageScanCard" class="damage-card" style="display:none; margin: 0 32px 8px;"></div>
+      <div id="zipIntelCard" class="zip-card" style="display:none; margin: 0 32px 16px;"></div>
+
+      <!-- Value props strip -->
+      <div class="value-props">
+        <div class="vp"><span class="vp-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Leak-Free Guarantee</b><span>or we pay you back</span></div></div>
+        <div class="vp"><span class="vp-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span><div><b>Dedicated Project Manager</b><span>one point of contact</span></div></div>
+        <div class="vp"><span class="vp-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><b>Quality Control Dept.</b><span>multi-point inspections</span></div></div>
+        <div class="vp"><span class="vp-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Licensed, Insured &amp; Bonded</b><span>CA Lic. #1077296</span></div></div>
+        <div class="vp"><span class="vp-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><b>Free Inspection Report</b><span>fully documented for your records</span></div></div>
+        <div class="vp vp-finance"><span class="vp-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="14" x2="10" y2="14"/></svg></span><div><b>Financing Available</b><span>as low as $211/mo • $0 down</span></div></div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ━━━ STEP 2-5 CONTAINER ━━━ -->
+  <div class="action-card" id="restSteps" style="display:none; margin-top: 24px;">
+    <div class="progress">
+      <div class="pstep done" data-step="1"><span class="pnum"><span>1</span></span><span class="ptext">Address</span></div>
+      <div class="pstep active" data-step="2"><span class="pnum"><span>2</span></span><span class="ptext">Your Roof</span></div>
+      <div class="pstep" data-step="3"><span class="pnum"><span>3</span></span><span class="ptext">Contact</span></div>
+    </div>
+
+    <div class="step-wrap">
+
+      <!-- ═══ STEP 2: ROOF + DETAILS ═══ -->
+      <div class="step active" data-step="2">
+        <h2>Tell us about your roof.</h2>
+        <p class="step-sub">We pre-filled what we could measure from satellite. Just pick your material + tell us what's going on.</p>
+
+        <div class="field">
+          <label class="lbl">What's your roof made of? <span class="req">*</span></label>
+          <div class="material-grid">
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="shingle">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/shingle.jpg');"></div>
+                <div class="info"><div class="name">Asphalt Shingle</div><div class="desc">Most common</div></div>
+              </div>
+            </label>
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="concrete_s_tile">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/concrete_s_tile.jpg');"></div>
+                <div class="info"><div class="name">Concrete S-Tile</div><div class="desc">Spanish gray barrel</div></div>
+              </div>
+            </label>
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="concrete_flat_tile">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/concrete_flat_tile.jpg');"></div>
+                <div class="info"><div class="name">Flat Concrete Tile</div><div class="desc">Low-profile gray</div></div>
+              </div>
+            </label>
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="clay_tile">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/clay_tile.jpg');"></div>
+                <div class="info"><div class="name">Clay Tile</div><div class="desc">Single curve / 1-piece</div></div>
+              </div>
+            </label>
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="double_clay_tile">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/double_clay_tile.jpg');"></div>
+                <div class="info"><div class="name">Double Clay Tile</div><div class="desc">2-piece (cap + pan)</div></div>
+              </div>
+            </label>
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="torch">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/torch.jpg');"></div>
+                <div class="info"><div class="name">Flat / Torch</div><div class="desc">Mod-bit</div></div>
+              </div>
+            </label>
+            <label class="mcard">
+              <input type="radio" name="roof_material" value="tpo">
+              <div class="box">
+                <div class="photo" style="background-image: url('/img/materials/tpo.jpg');"></div>
+                <div class="info"><div class="name">TPO Membrane</div><div class="desc">Commercial flat</div></div>
+              </div>
+            </label>
+            <label class="mcard" style="grid-column: 1/-1;">
+              <input type="radio" name="roof_material" value="unknown">
+              <div class="box" style="display:flex;align-items:center;gap:14px;padding:14px;">
+                <div class="unknown-photo" style="width:64px;height:64px;font-size:32px;border-radius:10px;flex-shrink:0;aspect-ratio:auto;"></div>
+                <div style="text-align:left;flex:1;"><div class="name">I'm not sure</div><div class="desc">No problem — we'll verify on site</div></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">What's going on with your roof? <span style="color: var(--ink-300); font-weight: 500;">(optional)</span></label>
+          <div class="voice-wrap">
+            <textarea name="concerns_verbatim" id="concernsField" placeholder="Example: I have a yellow stain on my ceiling after that storm last week. My neighbor just got their roof replaced through insurance."></textarea>
+            <button type="button" class="voice-btn" id="voiceBtn" title="Tap to speak">🎤</button>
+          </div>
+          <div class="hint">Tap 🎤 to dictate instead of typing.</div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Which best describes you? <span class="req">*</span></label>
+          <div class="pills">
+            <label><input type="radio" name="urgency" value="active_leak"><span>💧 Active leak</span></label>
+            <label><input type="radio" name="urgency" value="storm_damage"><span>🌩 Storm damage</span></label>
+            <label><input type="radio" name="urgency" value="insurance_claim"><span>📋 Insurance claim</span></label>
+            <label><input type="radio" name="urgency" value="aging_roof"><span>🏠 Aging roof</span></label>
+            <label><input type="radio" name="urgency" value="just_exploring"><span>👀 Just exploring</span></label>
+          </div>
+        </div>
+
+        <!-- Progressive disclosure for advanced details -->
+        <button type="button" class="disclose-toggle" id="discloseToggle">
+          <span class="chevron">▾</span> Add more details for a more accurate price <span style="color: var(--ink-300); font-weight: 500;">(optional)</span>
+        </button>
+
+        <div class="disclose-content" id="discloseContent">
+          <div class="field">
+            <label class="lbl">Property type</label>
+            <div class="proptype-grid">
+              <label class="proptype"><input type="radio" name="property_type" value="single_family" checked><div class="box"><span class="ico">🏠</span>Single-family</div></label>
+              <label class="proptype"><input type="radio" name="property_type" value="condo"><div class="box"><span class="ico">🏘</span>Condo</div></label>
+              <label class="proptype"><input type="radio" name="property_type" value="multi_family"><div class="box"><span class="ico">🏢</span>Multi-family</div></label>
+              <label class="proptype"><input type="radio" name="property_type" value="commercial"><div class="box"><span class="ico">🏭</span>Commercial</div></label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="lbl">Roof size (sqft)</label>
+              <input type="number" name="estimated_sqft" id="sqftInput" placeholder="auto-detected" min="200" max="100000">
+              <div class="hint" id="sqftHint">Auto-filled from satellite.</div>
+            </div>
+            <div class="field">
+              <label class="lbl">Roof age (years)</label>
+              <input type="number" name="roof_age_years" id="ageInput" placeholder="e.g. 18" min="0" max="100">
+              <div class="hint" id="ageHint">Best guess is fine.</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="lbl">Stories</label>
+              <select name="stories" id="storiesSelect">
+                <option value="1">1 story</option>
+                <option value="2" selected>2 stories</option>
+                <option value="3">3+ stories</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">Roof pitch</label>
+              <select name="roof_pitch" id="pitchSelect">
+                <option value="low">Low / nearly flat</option>
+                <option value="4_to_8" selected>Standard slope</option>
+                <option value="over_9">Steep slope</option>
+              </select>
+              <div class="hint" id="pitchHint">Auto-detected from satellite.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">Anything else?</label>
+            <div class="pills">
+              <label><input type="checkbox" name="has_solar" value="1"><span>☀ Solar panels</span></label>
+              <label><input type="checkbox" name="has_skylights" value="1"><span>◰ Skylights</span></label>
+              <label><input type="checkbox" name="fire_zone" value="yes"><span>🔥 Fire zone</span></label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="lbl">When do you want to start?</label>
+              <select name="timeline">
+                <option value="">Choose…</option>
+                <option value="asap">ASAP / This week</option>
+                <option value="this_month">This month</option>
+                <option value="next_3_months">Next 2–3 months</option>
+                <option value="exploring">Just exploring</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">How will you pay?</label>
+              <select name="budget_signal">
+                <option value="">Choose…</option>
+                <option value="cash_ready">Cash / out-of-pocket</option>
+                <option value="financing_ok">Financing</option>
+                <option value="insurance">Insurance claim</option>
+                <option value="not_sure">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl">Roof photos <span style="color: var(--ink-300); font-weight: 500;">(optional)</span></label>
+            <label class="photodrop" id="photoDrop">
+              <input type="file" id="photoInput" accept="image/jpeg,image/png" multiple>
+              <span class="ico">📸</span>
+              <div class="label">Tap to upload roof photos</div>
+              <div class="hint">Our AI checks material + damage.</div>
+            </label>
+            <div class="photopreviews" id="photoPreviews"></div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-primary" data-next="3">Continue →</button>
+        </div>
+      </div>
+
+      <!-- ═══ STEP 3: CONTACT ═══ -->
+      <div class="step" data-step="3">
+        <h2>Last step — where do we send your price?</h2>
+        <p class="step-sub">We'll email your full estimate with 3 price options. No spam, ever.</p>
+
+        <div class="field">
+          <label class="lbl">Your name <span class="req">*</span></label>
+          <input type="text" name="customer_name" required autocomplete="name" placeholder="Jane Smith">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="lbl">Email <span class="req">*</span></label>
+            <input type="email" name="customer_email" required autocomplete="email" placeholder="jane@example.com">
+          </div>
+          <div class="field">
+            <label class="lbl">Phone <span class="req">*</span></label>
+            <input type="tel" name="customer_phone" required autocomplete="tel" placeholder="(626) 555-1234">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Are you the homeowner?</label>
+          <div class="pills">
+            <label><input type="radio" name="is_homeowner" value="yes" checked><span>Yes, that's me</span></label>
+            <label><input type="radio" name="is_homeowner" value="no"><span>Asking for someone else</span></label>
+          </div>
+        </div>
+
+        <input type="hidden" name="property_address" id="hiddenAddress">
+        <input type="hidden" name="auto_detected_sqft" id="autoDetectedSqft">
+        <input type="hidden" name="solar_data" id="solarDataInput">
+        <input type="hidden" name="property_data" id="propertyDataInput">
+        <input type="hidden" name="vision_findings" id="visionFindingsInput">
+        <input type="hidden" name="photo_ids" id="photoIdsInput">
+
+        <div class="nav-row">
+          <button type="button" class="btn-back" data-back="2">← Back</button>
+          <button type="button" class="btn-primary" id="submitBtn">Get My 3 Price Options →</button>
+        </div>
+        <div class="h-captcha" data-sitekey="10000000-ffff-ffff-ffff-000000000001" style="margin: 20px 0; display: flex; justify-content: center;"></div>
+        <p class="disclaimer">By submitting, you agree to be contacted by Green Ladder Roofing. We never share your info. This site is protected by hCaptcha and its <a href="https://hcaptcha.com/privacy" target="_blank">Privacy Policy</a> and <a href="https://hcaptcha.com/terms" target="_blank">Terms of Service</a> apply.</p>
+        <p class="disclaimer" style="font-size: 12px; color: #666; margin-top: 12px;">Your estimate is generated using Claude (Anthropic) and may include Google Cloud Vision analysis. Please see our <a href="/privacy" target="_blank">privacy policy</a> for details on how your data is processed by these AI services.</p>
+      </div>
+
+      <!-- ═══ STEP 4: LOADING ═══ -->
+      <div class="step" data-step="4">
+        <div class="loading-screen">
+          <span class="loading-icon" id="loadingIcon">🛰</span>
+          <div class="loading-status" id="loadingStatus">Crunching the numbers…</div>
+          <div class="loading-detail" id="loadingDetail">Using your details + GLR's live pricing engine</div>
+          <div class="loading-bar"><div class="loading-bar-fill" id="loadingBar"></div></div>
+        </div>
+      </div>
+
+      <!-- ═══ STEP 5: RESULT ═══ -->
+      <div class="step" data-step="5">
+        <div class="result-hero">
+          <h2>Your roof, priced.</h2>
+          <p>Three honest options. Pick the protection level that fits your home and budget.</p>
+        </div>
+        <div class="storm-alert" id="stormAlert" style="display:none;"></div>
+
+        <!-- Universal value stack bar -->
+        <div class="value-stack-bar">
+          <div class="vsb-head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><b>Every tier includes:</b> Dedicated PM • CompanyCam photos • City permit • 3-stage inspection • <b>Magnetic nail sweep (3 passes)</b> • Yard/pool/AC protection • Same-day debris removal • Bilingual crew • Lifetime post-storm inspections</span>
+          </div>
+        </div>
+
+        <div class="tier-cards" id="tierCards"></div>
+
+        <!-- Pricing-lock disclaimer (per David: prices verified at on-site inspection) -->
+        <div class="pricing-lock-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div><b>Final pricing is locked in after our complimentary on-site inspection.</b> Your instant price is generated from Google satellite imagery + AI roof analysis. We'll confirm exact measurements, deck condition, and material counts in person before signing — and your <b>Free Inspection Report</b> is yours to keep either way.</div>
+        </div>
+
+        <!-- 3 Stacked Guarantees -->
+        <div class="guarantees">
+          <div class="g-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Backed by our <b>Stacked Guarantees</b></span>
+          </div>
+          <div class="g-grid" style="grid-template-columns: 1fr;">
+            <div class="g-card">
+              <div class="g-num">1</div>
+              <div class="g-body">
+                <div class="g-ttl">Year-1 Bulletproof Promise</div>
+                <div class="g-desc">If your new roof leaks in the first 12 months — for <b>any reason</b> — we re-roof the affected area <b>AND pay you $1,000</b> for the inconvenience. No deductibles. No fine print.</div>
+              </div>
+            </div>
+            <div class="g-card">
+              <div class="g-num">2</div>
+              <div class="g-body">
+                <div class="g-ttl">24-Hour Price Lock</div>
+                <div class="g-desc">Once final pricing is verified at your on-site inspection, today's rate is locked for 24 hours. Materials have risen 3–7% per quarter in 2026 — this is honest urgency, not a sales gimmick.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="financing" id="financingWidget" style="display:none;">
+          <div class="financing-head">
+            <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+            More ways to finance the Protected tier
+          </div>
+          <div class="financing-grid" id="financingGrid"></div>
+          <div class="financing-note">Pre-qualify in 30 seconds (soft credit pull, doesn't affect your score). Powered by Finturf.</div>
+        </div>
+        <div class="narrative" id="narrative"></div>
+        <div class="next-steps" id="nextSteps"></div>
+
+        <!-- Video testimonials -->
+        <div style="text-align:center; margin: 40px 0 16px; font-size: 22px; font-weight: 800; color: var(--ink-900); letter-spacing: -0.4px;">Real homeowners. Real results.</div>
+        <div class="videos" style="padding: 0;">
+          <div class="video-card" data-video="maria">
+            <div class="v-thumb" style="background: linear-gradient(135deg, #6a8c5a, #3a5530); width:100%; height:100%;"></div>
+            <div class="v-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg></div>
+            <div class="v-overlay">
+              <div class="v-stars">★★★★★</div>
+              <div class="v-name">Maria K.</div>
+              <div class="v-meta">Pasadena • New roof installed Apr 2026</div>
+            </div>
+          </div>
+          <div class="video-card" data-video="james">
+            <div class="v-thumb" style="background: linear-gradient(135deg, #8a5a3a, #5a3a25); width:100%; height:100%;"></div>
+            <div class="v-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg></div>
+            <div class="v-overlay">
+              <div class="v-stars">★★★★★</div>
+              <div class="v-name">James R.</div>
+              <div class="v-meta">Arcadia • Insurance claim saved $14K</div>
+            </div>
+          </div>
+          <div class="video-card" data-video="tina">
+            <div class="v-thumb" style="background: linear-gradient(135deg, #5a6a8c, #2a3550); width:100%; height:100%;"></div>
+            <div class="v-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg></div>
+            <div class="v-overlay">
+              <div class="v-stars">★★★★★</div>
+              <div class="v-name">Tina L.</div>
+              <div class="v-meta">San Marino • 3rd quote, lowest price</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ━━━ THE GLR DIFFERENCE (premium positioning, NOT cheap prices) ━━━ -->
+  <div class="compare">
+    <h3>The GLR Difference</h3>
+    <p class="compare-sub">We're not the cheapest. We're the roof your grandkids will inherit.</p>
+    <div class="compare-table">
+      <div class="crow head"><div></div><div class="traditional">Typical contractor</div><div class="us">Green Ladder Roofing</div></div>
+      <div class="crow"><div class="label">Warranty</div><div class="traditional">10-yr material, 1-yr labor</div><div class="us"><b>50-yr non-prorated</b> + 25-yr workmanship + <b>transferable</b></div></div>
+      <div class="crow"><div class="label">Installer certification</div><div class="traditional">Unverified — "trust us"</div><div class="us"><b>GAF Master Elite</b><br><small>Top 2% of US contractors</small></div></div>
+      <div class="crow"><div class="label">License + insurance</div><div class="traditional">Often expired, hidden</div><div class="us">CA #1077296 — verified live</div></div>
+      <div class="crow"><div class="label">Project oversight</div><div class="traditional">Crew shows up, leaves</div><div class="us">Dedicated PM + CompanyCam photos + daily updates</div></div>
+      <div class="crow"><div class="label">If something leaks year-1</div><div class="traditional">"Sorry, that's not covered"</div><div class="us"><b>$1,000 paid to you</b> + we re-roof affected area</div></div>
+      <div class="crow"><div class="label">Resale value</div><div class="traditional">No transferable warranty</div><div class="us">Warranty transfers to next owner</div></div>
+      <div class="crow"><div class="label">Years in business</div><div class="traditional">Often <5 yrs, gone in storm season</div><div class="us">Still answering the phone in year 20</div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Green Ladder Roofing, Inc. · CA License #1077296 · GAF Master Elite Certified<br>
+  Serving Pasadena, San Gabriel Valley, and Inland Empire<br>
+  <a href="tel:6262575714">(626) 257-5714</a> · Licensed, Insured &amp; Bonded
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+// ──────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────
+let currentStep = 1;
+let selectedAddress = null;
+let selectedGeo = null;
+let solarData = null;
+let propertyData = null;
+let heroMap = null;
+let detectionMap = null;
+let visionFindings = [];
+let photoIds = [];
+let suggestionsCache = [];
+let focusedSuggestion = -1;
+
+// Animated counter — DETERMINISTIC (locks per-day, increments daily, no randomization)
+(function animate() {
+  const el = document.getElementById('counterHero') || document.getElementById('counter');
+  if (!el) return;
+  // Day-of-year based so it increases by a stable amount each day, doesn't jitter on refresh
+  const start = new Date('2026-01-01').getTime();
+  const days = Math.floor((Date.now() - start) / 86400000);
+  const target = 2400 + days * 4;  // ~120/month, stable per day
+  let current = Math.max(target - 60, 0);
+  const tick = () => { if (current < target) { current++; el.textContent = current.toLocaleString(); setTimeout(tick, 60); } };
+  tick();
+})();
+
+// ──────────────────────────────────────────────
+// INIT HERO MAP — show a real residential Pasadena home on first paint
+// ──────────────────────────────────────────────
+// Curated demo addresses — verified residential homes with clear pitched roofs, HIGH satellite quality, large hero appeal
+const DEMO_HOMES = [
+  { lat: 34.0750015, lng: -118.1422605, label: 'Alhambra, CA' },   // 1551 S Marengo — 3298 sqft, 20° pitch — GORGEOUS pitched hip roof
+  { lat: 34.13470909999999, lng: -118.1091898, label: 'San Marino, CA' }, // 2065 Lombardy — 5713 sqft mansion
+  { lat: 34.1262881, lng: -118.1349512, label: 'San Marino, CA' }, // 1188 Oak Knoll — 3525 sqft
+];
+const DEMO = DEMO_HOMES[Math.floor(Math.random() * DEMO_HOMES.length)];
+
+function initHeroMap() {
+  if (heroMap) return;
+  heroMap = L.map('heroMap', {
+    zoomControl: false,
+    attributionControl: false,
+    dragging: false,
+    scrollWheelZoom: false,
+    doubleClickZoom: false,
+    touchZoom: false,
+    boxZoom: false,
+    keyboard: false
+  }).setView([DEMO.lat, DEMO.lng], 20);
+  // Force tile load at the correct zoom
+  setTimeout(() => { heroMap.invalidateSize(); }, 200);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 21, attribution: ''
+  }).addTo(heroMap);
+  // Show a teaser "demo detection" overlay on the demo home
+  setTimeout(showDemoDetection, 1200);
+  startAmbientPan();
+}
+
+let demoOutline = null;
+async function showDemoDetection() {
+  if (selectedGeo || !heroMap) return;
+  const d = DEMO;
+  // Pull REAL solar data for the demo home so the outline is accurate, not a fake rectangle
+  try {
+    const r = await fetch(`/api/solar?lat=${d.lat}&lng=${d.lng}`);
+    const data = await r.json();
+    if (data.ok && data.bounding_box) {
+      const sw = data.bounding_box.sw;
+      const ne = data.bounding_box.ne;
+      // Outline matches the actual building
+      demoOutline = L.rectangle([[sw.latitude, sw.longitude], [ne.latitude, ne.longitude]], {
+        color: '#d4a72c',
+        weight: 2.5,
+        fillOpacity: 0.12,
+        dashArray: '6, 6'
+      }).addTo(heroMap);
+      // Real segment markers (not fake dots)
+      (data.segments || []).slice(0, 8).forEach(seg => {
+        if (seg.center_lat && seg.center_lng) {
+          L.circleMarker([seg.center_lat, seg.center_lng], {
+            radius: 4, color: '#d4a72c', fillColor: '#d4a72c', fillOpacity: 0.85, weight: 1.5
+          }).addTo(heroMap);
+        }
+      });
+      // Keep a comfortable wide zoom so the residential context is visible (not zoomed to bounding box)
+      heroMap.setView([d.lat, d.lng], 20, { animate: false });
+    }
+  } catch (e) { console.warn('demo solar', e); }
+  const cap = document.getElementById('heroMapCaption');
+  if (cap && !selectedGeo) {
+    cap.innerHTML = `<span class="live-dot"></span><span>← This is what we'll do with your roof</span>`;
+  }
+}
+
+let ambientPan = null;
+function startAmbientPan() {
+  if (ambientPan) return;
+  let angle = 0;
+  ambientPan = setInterval(() => {
+    angle += 0.4;
+    const lat = DEMO.lat + Math.sin(angle * Math.PI / 180) * 0.00015;
+    const lng = DEMO.lng + Math.cos(angle * Math.PI / 180) * 0.00015;
+    if (heroMap && !selectedGeo) heroMap.panTo([lat, lng], { animate: true, duration: 0.6 });
+  }, 120);
+}
+function stopAmbientPan() { if (ambientPan) { clearInterval(ambientPan); ambientPan = null; } }
+
+window.addEventListener('load', () => {
+  setTimeout(initHeroMap, 100);
+});
+
+// ──────────────────────────────────────────────
+// STEP NAV
+// ──────────────────────────────────────────────
+function goToStep(n) {
+  if (n === 1) {
+    document.getElementById('step1Container').style.display = '';
+    document.getElementById('restSteps').style.display = 'none';
+  } else {
+    document.getElementById('restSteps').style.display = '';
+    // Don't hide step 1 — keep it so user sees the map context
+    document.querySelectorAll('#restSteps .step').forEach(s => s.classList.remove('active'));
+    document.querySelector(`#restSteps .step[data-step="${n}"]`)?.classList.add('active');
+  }
+  document.querySelectorAll('.pstep').forEach(s => {
+    const sn = parseInt(s.dataset.step);
+    s.classList.remove('active', 'done');
+    if (sn < n && n <= 3) s.classList.add('done');
+    if (sn === n && n <= 3) s.classList.add('active');
+    if (sn < n && n > 3) s.classList.add('done');
+  });
+  currentStep = n;
+  // Scroll to top of restSteps panel
+  if (n >= 2) {
+    document.getElementById('restSteps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+  const n = parseInt(b.dataset.next);
+  if (validateStep(currentStep)) goToStep(n);
+}));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => {
+  goToStep(parseInt(b.dataset.back));
+}));
+
+function validateStep(n) {
+  if (n === 1) {
+    if (!selectedGeo) { alert('Please pick your address from the dropdown.'); return false; }
+    document.getElementById('hiddenAddress').value = selectedAddress || document.getElementById('addressInput').value;
+    return true;
+  }
+  if (n === 2) {
+    if (!document.querySelector('[name="roof_material"]:checked')) { alert('Please pick a roof material (or "I\'m not sure").'); return false; }
+    if (!document.querySelector('[name="urgency"]:checked')) { alert('Please pick what best describes you.'); return false; }
+    return true;
+  }
+  return true;
+}
+
+// Progressive disclosure
+document.getElementById('discloseToggle').addEventListener('click', (e) => {
+  e.preventDefault();
+  e.target.closest('.disclose-toggle').classList.toggle('open');
+  document.getElementById('discloseContent').classList.toggle('open');
+});
+
+// ──────────────────────────────────────────────
+// ADDRESS AUTOCOMPLETE
+// ──────────────────────────────────────────────
+const addressInput = document.getElementById('addressInput');
+const suggestions = document.getElementById('suggestions');
+const step1Next = document.getElementById('step1Next');
+const step1NextLabel = document.getElementById('step1NextLabel');
+let acTimeout;
+
+// Intent micro-commitment
+document.querySelectorAll('input[name="intent"]').forEach(r => {
+  r.addEventListener('change', () => {
+    // bump progress bar visually
+    const bar = document.querySelector('.s1-bar-fill');
+    const pct = document.querySelector('.s1-pct');
+    if (bar) bar.style.width = '50%';
+    if (pct) pct.textContent = '50%';
+    // also mirror into the existing urgency field for the estimate engine
+    const intent = r.value;
+    const urgencyMap = {
+      active_leak: 'active_leak',
+      storm_insurance: 'insurance_claim',
+      aging_roof: 'aging_roof',
+      just_curious: 'just_exploring'
+    };
+    const urgEl = document.querySelector(`[name="urgency"][value="${urgencyMap[intent]}"]`);
+    if (urgEl) urgEl.checked = true;
+  });
+});
+
+addressInput.addEventListener('input', () => {
+  clearTimeout(acTimeout);
+  const q = addressInput.value.trim();
+  step1Next.disabled = true;
+  step1NextLabel.textContent = 'Pick from the dropdown ↑';
+  selectedGeo = null;
+  if (q.length < 3) { suggestions.classList.remove('show'); return; }
+  acTimeout = setTimeout(async () => {
+    try {
+      const r = await fetch(`/api/autocomplete?q=${encodeURIComponent(q)}`);
+      const data = await r.json();
+      const predictions = data.predictions || [];
+      if (predictions.length === 0) { suggestions.classList.remove('show'); return; }
+      suggestionsCache = predictions;
+      focusedSuggestion = -1;
+      renderSuggestions();
+      suggestions.classList.add('show');
+    } catch (e) { console.warn('autocomplete', e); }
+  }, 350);
+});
+
+function renderSuggestions() {
+  suggestions.innerHTML = suggestionsCache.map((p, i) => `
+    <div class="sg-item${i === focusedSuggestion ? ' focused' : ''}" data-i="${i}">
+      <div class="sg-main">${escapeHtml(p.main)}</div>
+      <div class="sg-sub">${escapeHtml(p.sub)}</div>
+    </div>`).join('');
+  suggestions.querySelectorAll('.sg-item').forEach(el => {
+    el.addEventListener('click', () => pickSuggestion(parseInt(el.dataset.i)));
+  });
+}
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+addressInput.addEventListener('keydown', (e) => {
+  if (!suggestions.classList.contains('show')) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); focusedSuggestion = Math.min(focusedSuggestion + 1, suggestionsCache.length - 1); renderSuggestions(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); focusedSuggestion = Math.max(focusedSuggestion - 1, 0); renderSuggestions(); }
+  else if (e.key === 'Enter' && focusedSuggestion >= 0) { e.preventDefault(); pickSuggestion(focusedSuggestion); }
+  else if (e.key === 'Escape') { suggestions.classList.remove('show'); }
+});
+addressInput.addEventListener('blur', () => setTimeout(() => suggestions.classList.remove('show'), 250));
+
+async function pickSuggestion(i) {
+  const p = suggestionsCache[i];
+  if (!p) return;
+  selectedAddress = p.description;
+  addressInput.value = `${p.main}${p.sub ? ', ' + p.sub : ''}`;
+  suggestions.classList.remove('show');
+
+  let lat = p.lat, lng = p.lng;
+  try {
+    const q = `${p.main}, ${p.sub}`;
+    const r = await fetch(`/api/geocode/precise?address=${encodeURIComponent(q)}`);
+    const d = await r.json();
+    if (d.ok) {
+      lat = d.lat; lng = d.lng;
+      selectedAddress = d.formatted_address || selectedAddress;
+      addressInput.value = d.formatted_address || addressInput.value;
+    }
+  } catch (e) { console.warn('geocode', e); }
+
+  if (!lat || !lng) { alert('Could not get coordinates for that address. Try a different one.'); return; }
+  selectedGeo = { lat, lng };
+
+  // FLY hero map to the new address
+  stopAmbientPan();
+  if (heroMap) {
+    heroMap.flyTo([lat, lng], 20, { duration: 1.6 });
+    document.getElementById('heroMapCaption').innerHTML = `<span class="live-dot"></span><span>📍 ${escapeHtml(selectedAddress)}</span>`;
+  }
+
+  // Show scanning effect
+  document.getElementById('heroMapSide').classList.add('scanning');
+
+  // Run auto-detection
+  runAutoDetection({ description: selectedAddress, main: p.main, sub: p.sub, lat, lng });
+}
+
+// ──────────────────────────────────────────────
+// AUTO-DETECTION
+// ──────────────────────────────────────────────
+async function runAutoDetection(picked) {
+  const panel = document.getElementById('detectionPanel');
+  panel.innerHTML = `
+    <div class="detection loading" id="detectionCard">
+      <div class="dh">
+        <div class="ico">🛰</div>
+        <div class="text">
+          <div class="ttl">Analyzing satellite imagery…</div>
+          <div class="sub">Measuring your roof + checking property records</div>
+        </div>
+      </div>
+      <div class="dstats" id="dstats">
+        <div class="dstat loading"><div class="v">⏳</div><div class="k">Roof sqft</div></div>
+        <div class="dstat loading"><div class="v">⏳</div><div class="k">Pitch</div></div>
+        <div class="dstat loading"><div class="v">⏳</div><div class="k">Segments</div></div>
+      </div>
+    </div>
+  `;
+
+  // Min 2.5s of "scanning" feel — even if APIs are fast, sell the AI
+  const minDelay = new Promise(r => setTimeout(r, 2200));
+
+  const [solarResult, propertyResult] = await Promise.allSettled([
+    fetch(`/api/solar?lat=${selectedGeo.lat}&lng=${selectedGeo.lng}`).then(r => r.json()),
+    fetch(`/api/property?address=${encodeURIComponent(picked.description)}`).then(r => r.json())
+  ]);
+  await minDelay;
+
+  const solar = solarResult.status === 'fulfilled' ? solarResult.value : null;
+  const property = propertyResult.status === 'fulfilled' ? propertyResult.value : null;
+  if (solar && solar.ok) solarData = solar;
+  if (property && property.ok) propertyData = property;
+
+  document.getElementById('heroMapSide').classList.remove('scanning');
+  showDetectionResults(solar, property, picked);
+}
+
+function showDetectionResults(solar, property, picked) {
+  const card = document.getElementById('detectionCard');
+  if (!card) return;
+  card.classList.remove('loading');
+
+  const sqft = solar?.ok ? solar.total_sqft : null;
+  const pitchDeg = solar?.ok ? Math.round(solar.pitch_degrees) : null;
+  const segs = solar?.ok ? solar.segment_count : null;
+  const yearBuilt = property?.ok ? property.year_built : null;
+  const livingSqft = property?.ok ? property.living_sqft : null;
+  const beds = property?.ok ? property.beds : null;
+  const baths = property?.ok ? property.baths : null;
+  const stories = property?.ok ? property.stories : null;
+  const lotSqft = property?.ok ? property.lot_sqft : null;
+  const propType = property?.ok ? property.prop_type : null;
+  const haveSolar = solar?.ok;
+  const haveProp = property?.ok;
+
+  // Confidence score (rough heuristic)
+  let confidence = 0;
+  if (haveSolar) confidence += (solar.imagery_quality === 'HIGH' ? 60 : solar.imagery_quality === 'MEDIUM' ? 45 : 30);
+  if (haveSolar && solar.segment_count >= 4) confidence += 15;
+  if (haveSolar && solar.segment_count >= 2) confidence += 10;
+  if (haveProp) confidence += 15;
+  confidence = Math.min(confidence, 96);
+  if (!haveSolar) confidence = 0;
+
+  card.querySelector('.dh').innerHTML = `
+    <div class="ico">${haveSolar ? '✓' : '⚠'}</div>
+    <div class="text">
+      <div class="ttl">${haveSolar ? '🎯 Roof found' : 'Address found'}</div>
+      <div class="sub">${haveSolar ? `Imagery: ${solar.imagery_quality} quality${solar.imagery_date ? `, ${solar.imagery_date.year}-${String(solar.imagery_date.month).padStart(2,'0')}` : ''}` : "We couldn't auto-measure — you can enter sqft below"}</div>
+    </div>
+    ${haveSolar ? `<div class="confidence-pill">${confidence}% CONFIDENCE</div>` : ''}
+  `;
+
+  // Build stats — only show ones we actually have
+  const stats = [];
+  if (sqft) stats.push({ v: sqft.toLocaleString(), k: 'Roof sqft' });
+  if (pitchDeg !== null && pitchDeg > 0) stats.push({ v: pitchDeg + '°', k: 'Avg pitch' });
+  if (segs) stats.push({ v: segs, k: 'Roof segments' });
+  if (yearBuilt) stats.push({ v: yearBuilt, k: 'Year built' });
+  if (livingSqft && !sqft) stats.push({ v: livingSqft.toLocaleString(), k: 'Home sqft' });
+
+  if (stats.length > 0) {
+    document.getElementById('dstats').innerHTML = stats.map(s => `<div class="dstat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join('');
+  } else {
+    document.getElementById('dstats').innerHTML = `<div class="dstat" style="grid-column: 1/-1;"><div class="v" style="font-size:14px;">Manual entry on next step</div><div class="k">No satellite data for this address</div></div>`;
+  }
+
+  // Property detail strip
+  if (haveProp) {
+    const parts = [];
+    if (livingSqft) parts.push(`<span><b>Home:</b> ${livingSqft.toLocaleString()} sqft</span>`);
+    if (beds) parts.push(`<span><b>Beds:</b> ${beds}</span>`);
+    if (baths) parts.push(`<span><b>Baths:</b> ${baths}</span>`);
+    if (lotSqft) parts.push(`<span><b>Lot:</b> ${lotSqft.toLocaleString()} sqft</span>`);
+    if (parts.length) {
+      const detail = document.createElement('div');
+      detail.className = 'dprop';
+      detail.innerHTML = parts.join('');
+      card.appendChild(detail);
+    }
+  }
+
+  // Edit link
+  const editLink = document.createElement('div');
+  editLink.className = 'edit-link';
+  editLink.innerHTML = `<a id="editAddrLink">↩ Wrong address? Edit</a>`;
+  card.appendChild(editLink);
+  document.getElementById('editAddrLink').addEventListener('click', () => {
+    selectedGeo = null;
+    addressInput.value = '';
+    document.getElementById('detectionPanel').innerHTML = '';
+    step1Next.disabled = true;
+    step1NextLabel.textContent = 'Type your address ↑';
+    document.getElementById('heroMapCaption').innerHTML = `<span class="live-dot"></span><span>Type your address to see your roof on satellite</span>`;
+    startAmbientPan();
+    addressInput.focus();
+  });
+
+  // Draw segment markers on hero map
+  if (haveSolar && solar.segments && heroMap) {
+    solar.segments.forEach(seg => {
+      if (seg.center_lat && seg.center_lng) {
+        L.circleMarker([seg.center_lat, seg.center_lng], {
+          radius: 6,
+          color: '#fbbf24',
+          fillColor: '#fbbf24',
+          fillOpacity: 0.85,
+          weight: 2
+        }).addTo(heroMap);
+      }
+    });
+    // Bounding box outline
+    if (solar.bounding_box) {
+      const sw = solar.bounding_box.sw;
+      const ne = solar.bounding_box.ne;
+      L.rectangle([[sw.latitude, sw.longitude], [ne.latitude, ne.longitude]], {
+        color: '#fbbf24',
+        weight: 3,
+        fillOpacity: 0.15,
+        dashArray: '8, 8'
+      }).addTo(heroMap);
+      heroMap.fitBounds([[sw.latitude, sw.longitude], [ne.latitude, ne.longitude]], { padding: [24, 24], maxZoom: 21, duration: 0.8 });
+    }
+  }
+
+  // Pre-fill form fields
+  if (sqft) {
+    document.getElementById('sqftInput').value = sqft;
+    document.getElementById('autoDetectedSqft').value = sqft;
+    document.getElementById('sqftHint').className = 'hint detected';
+    document.getElementById('sqftHint').innerHTML = `🎯 Satellite-measured: <b>${sqft.toLocaleString()} sqft</b>`;
+  }
+  if (solar?.ok) {
+    document.getElementById('pitchSelect').value = solar.pitch_category;
+    document.getElementById('solarDataInput').value = JSON.stringify(solar);
+    document.getElementById('pitchHint').className = 'hint detected';
+    document.getElementById('pitchHint').innerHTML = `🎯 Auto-detected: <b>${pitchDeg}°</b> average`;
+  }
+  if (yearBuilt) {
+    const now = new Date().getFullYear();
+    const estAge = Math.min(Math.max(now - yearBuilt, 0), 100);
+    const guess = Math.min(estAge, 25);
+    document.getElementById('ageInput').value = guess;
+    document.getElementById('ageHint').className = 'hint detected';
+    document.getElementById('ageHint').innerHTML = `🎯 Home built ${yearBuilt} (${estAge} yrs) — assuming original roof`;
+  }
+  if (stories) {
+    const st = parseInt(stories);
+    if (st >= 1 && st <= 3) document.getElementById('storiesSelect').value = String(Math.min(st, 3));
+  }
+  if (propType) {
+    const pt = propType.toLowerCase();
+    if (pt.includes('condo') || pt.includes('townhouse')) document.querySelector('[name="property_type"][value="condo"]').checked = true;
+    else if (pt.includes('multi') || pt.includes('duplex')) document.querySelector('[name="property_type"][value="multi_family"]').checked = true;
+    else if (pt.includes('commercial')) document.querySelector('[name="property_type"][value="commercial"]').checked = true;
+  }
+  if (haveProp) document.getElementById('propertyDataInput').value = JSON.stringify(property);
+
+  // Unlock continue
+  step1Next.disabled = false;
+  step1NextLabel.textContent = haveSolar ? `✓ Continue with ${sqft ? sqft.toLocaleString() + ' sqft roof' : 'this address'} →` : 'Continue →';
+
+  // Bump mini progress to 100%
+  const bar = document.querySelector('.s1-bar-fill');
+  const pct = document.querySelector('.s1-pct');
+  if (bar) bar.style.width = '100%';
+  if (pct) pct.textContent = '100%';
+
+  // ━━ V16 features: damage scan + ZIP intel ━━
+  // 3D viewer hidden for now — will re-enable when geometry is polished
+  // if (haveSolar && solar.segments && solar.segments.length > 0) {
+  //   initThreeViewer(solar.segments, solar.total_sqft);
+  //   document.getElementById('threeToggle').classList.add('show');
+  // }
+  runDamageScan(selectedGeo.lat, selectedGeo.lng);
+  runZipIntel(picked.description || selectedAddress);
+}
+
+// Step 1 Next button → go to step 2
+document.getElementById('step1Next').addEventListener('click', () => {
+  if (validateStep(1)) goToStep(2);
+});
+
+// ──────────────────────────────────────────────────
+// 3D ROOF VIEWER (Three.js, uses Solar API segment data)
+// ──────────────────────────────────────────────────
+let threeScene = null, threeCamera = null, threeRenderer = null, threeGroup = null;
+let threeRotation = { x: 0.6, y: 0, autoRotate: true };
+let threeMouseDown = false, threeLastX = 0, threeLastY = 0;
+
+function initThreeViewer(segments, totalArea) {
+  const container = document.getElementById('threeViewer');
+  if (!container || !window.THREE) return;
+  container.innerHTML = '';
+  threeScene = new THREE.Scene();
+  threeScene.fog = new THREE.Fog(0x0a2e18, 12, 30);
+
+  const w = container.clientWidth || 480;
+  const h = container.clientHeight || 360;
+  threeCamera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+  threeCamera.position.set(0, 8, 12);
+  threeCamera.lookAt(0, 0, 0);
+
+  threeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  threeRenderer.setSize(w, h);
+  threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(threeRenderer.domElement);
+
+  // Lighting
+  const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+  threeScene.add(ambient);
+  const sun = new THREE.DirectionalLight(0xfff4d1, 0.95);
+  sun.position.set(8, 12, 6);
+  threeScene.add(sun);
+  const fill = new THREE.DirectionalLight(0x88ccff, 0.4);
+  fill.position.set(-6, 4, -4);
+  threeScene.add(fill);
+
+  // Group for the roof
+  threeGroup = new THREE.Group();
+  threeScene.add(threeGroup);
+
+  // Build each segment as an angled plane
+  if (!segments || !segments.length) {
+    buildFallbackRoof();
+  } else {
+    // Compute center + scale based on lat/lng spread
+    const lats = segments.map(s => s.center_lat).filter(Boolean);
+    const lngs = segments.map(s => s.center_lng).filter(Boolean);
+    if (lats.length === 0) { buildFallbackRoof(); return; }
+    const cLat = lats.reduce((a, b) => a + b, 0) / lats.length;
+    const cLng = lngs.reduce((a, b) => a + b, 0) / lngs.length;
+    const mPerDegLat = 111320;
+    const mPerDegLng = 111320 * Math.cos(cLat * Math.PI / 180);
+
+    // Bounding spread in meters
+    const spread = segments.map(s => Math.hypot(
+      ((s.center_lat || cLat) - cLat) * mPerDegLat,
+      ((s.center_lng || cLng) - cLng) * mPerDegLng
+    ));
+    const maxSpread = Math.max(...spread, 4);
+    const scale = 5 / maxSpread;
+
+    // Walls (a basic box representing the building below the roof)
+    const totalSqft = totalArea || segments.reduce((s, x) => s + (x.sqft || 0), 0);
+    const buildingSide = Math.sqrt(totalSqft / 10.764) * scale * 0.55;
+    const wallH = 1.4;
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xece5d5, roughness: 0.85 });
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(buildingSide * 2, wallH, buildingSide * 1.5), wallMat);
+    walls.position.y = -wallH / 2;
+    threeGroup.add(walls);
+
+    // Wall edges
+    const wallEdges = new THREE.EdgesGeometry(walls.geometry);
+    const wallLines = new THREE.LineSegments(wallEdges, new THREE.LineBasicMaterial({ color: 0x8a7a5a, transparent: true, opacity: 0.5 }));
+    wallLines.position.copy(walls.position);
+    threeGroup.add(wallLines);
+
+    // Sort segments by sqft descending so largest planes are most visible
+    const sortedSegs = [...segments].sort((a, b) => (b.sqft || 0) - (a.sqft || 0)).slice(0, 12);
+
+    sortedSegs.forEach((seg, i) => {
+      const sqftPerSeg = Math.max(seg.sqft || 100, 50);
+      const sideM = Math.sqrt(sqftPerSeg / 10.764);
+      const side = sideM * scale;
+
+      // Plane sized roughly square per segment
+      const planeW = side * 1.05;
+      const planeH = side * 0.9;
+      const geo = new THREE.PlaneGeometry(planeW, planeH);
+
+      // Charcoal asphalt shingle color with slight variance
+      const baseColor = new THREE.Color(0x4a4538);
+      const variance = (Math.sin(i * 1.7) * 0.06);
+      const mat = new THREE.MeshStandardMaterial({
+        color: baseColor.clone().offsetHSL(0, 0, variance),
+        roughness: 0.85,
+        metalness: 0.05,
+        side: THREE.DoubleSide
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+
+      // Position in local meters
+      const sx = ((seg.center_lat || cLat) - cLat) * mPerDegLat * scale;
+      const sz = ((seg.center_lng || cLng) - cLng) * mPerDegLng * scale;
+      mesh.position.set(sx, 0.05, sz);  // slight Y to avoid Z-fighting with walls
+
+      // Pitch + azimuth: tilt around horizontal axis based on azimuth direction
+      const pitchRad = (seg.pitch_degrees || 18) * Math.PI / 180;
+      const azRad = ((seg.azimuth_degrees || 0)) * Math.PI / 180;
+
+      // Rotate plane to lay flat, then tilt by pitch, then rotate around vertical by azimuth
+      mesh.rotation.order = 'YXZ';
+      mesh.rotation.y = azRad;
+      mesh.rotation.x = -Math.PI / 2 + pitchRad;
+      // Lift center based on pitch so ridge is higher
+      mesh.position.y += Math.sin(pitchRad) * (planeH / 2);
+
+      threeGroup.add(mesh);
+
+      // Gold edge highlight
+      const edges = new THREE.EdgesGeometry(geo);
+      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xd4a72c, transparent: true, opacity: 0.85, linewidth: 2 }));
+      line.position.copy(mesh.position);
+      line.rotation.copy(mesh.rotation);
+      threeGroup.add(line);
+    });
+  }
+
+  // Ground plane (subtle dark green grass)
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 30),
+    new THREE.MeshStandardMaterial({ color: 0x2a4d3a, roughness: 1, transparent: true, opacity: 0.55 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -1.5;
+  threeScene.add(ground);
+
+  // Mouse drag controls
+  container.addEventListener('mousedown', (e) => { threeMouseDown = true; threeLastX = e.clientX; threeLastY = e.clientY; threeRotation.autoRotate = false; });
+  container.addEventListener('mouseup', () => { threeMouseDown = false; });
+  container.addEventListener('mouseleave', () => { threeMouseDown = false; });
+  container.addEventListener('mousemove', (e) => {
+    if (!threeMouseDown) return;
+    threeRotation.y += (e.clientX - threeLastX) * 0.01;
+    threeRotation.x = Math.max(0.1, Math.min(1.4, threeRotation.x + (e.clientY - threeLastY) * 0.008));
+    threeLastX = e.clientX; threeLastY = e.clientY;
+  });
+  container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    threeCamera.position.z = Math.max(6, Math.min(20, threeCamera.position.z + e.deltaY * 0.01));
+    threeCamera.lookAt(0, 0, 0);
+  }, { passive: false });
+  // Touch drag
+  let touchLast = null;
+  container.addEventListener('touchstart', (e) => { touchLast = e.touches[0]; threeRotation.autoRotate = false; });
+  container.addEventListener('touchmove', (e) => {
+    if (!touchLast) return;
+    const t = e.touches[0];
+    threeRotation.y += (t.clientX - touchLast.clientX) * 0.012;
+    threeRotation.x = Math.max(0.1, Math.min(1.4, threeRotation.x + (t.clientY - touchLast.clientY) * 0.008));
+    touchLast = t;
+  });
+
+  function tick() {
+    if (!threeRenderer) return;
+    if (threeRotation.autoRotate) threeRotation.y += 0.004;
+    if (threeGroup) {
+      threeGroup.rotation.x = threeRotation.x - Math.PI / 2;
+      threeGroup.rotation.y = threeRotation.y;
+    }
+    threeRenderer.render(threeScene, threeCamera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+function buildFallbackRoof() {
+  // Simple gable
+  for (let i = 0; i < 2; i++) {
+    const geo = new THREE.PlaneGeometry(5, 3.5);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x6a4a3a, roughness: 0.8, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = -Math.PI / 2 + 0.5;
+    mesh.rotation.z = i === 0 ? 0 : Math.PI;
+    mesh.position.set(i === 0 ? -1.5 : 1.5, 0.5, 0);
+    threeGroup.add(mesh);
+  }
+}
+
+// Toggle button
+document.getElementById('threeToggle').addEventListener('click', () => {
+  const mapEl = document.getElementById('heroMap');
+  const viewerEl = document.getElementById('threeViewer');
+  const labelEl = document.getElementById('threeLabel');
+  const lblText = document.getElementById('threeToggleLabel');
+  if (viewerEl.style.display === 'block') {
+    viewerEl.style.display = 'none';
+    mapEl.style.display = '';
+    labelEl.classList.remove('show');
+    lblText.textContent = '3D View';
+  } else {
+    viewerEl.style.display = 'block';
+    mapEl.style.display = 'none';
+    labelEl.classList.add('show');
+    lblText.textContent = 'Satellite';
+  }
+});
+
+// ──────────────────────────────────────────────────
+// AI DAMAGE SCAN
+// ──────────────────────────────────────────────────
+async function runDamageScan(lat, lng) {
+  const card = document.getElementById('damageScanCard');
+  if (!card) return;
+  card.style.display = 'block';
+  card.className = 'damage-card loading';
+  card.innerHTML = `
+    <div class="damage-head">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>
+      <div class="text"><div class="ttl">AI inspecting your roof…</div><div class="sub">Analyzing satellite + Street View imagery</div></div>
+    </div>`;
+
+  try {
+    const r = await fetch('/api/damage-scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lat, lng })
+    });
+    const data = await r.json();
+    if (!data.ok) { card.style.display = 'none'; return; }
+
+    const issues = data.issues || [];
+    const isGood = issues.length === 0 || data.overall_condition === 'excellent' || data.overall_condition === 'good';
+    card.className = 'damage-card' + (isGood ? ' good' : '');
+
+    const conditionIcons = {
+      excellent: { color: 'var(--green-700)', text: 'Excellent condition' },
+      good: { color: 'var(--green-700)', text: 'Good condition' },
+      fair: { color: '#c45a00', text: 'Fair condition — attention needed' },
+      poor: { color: '#c45a00', text: 'Poor condition — action recommended' },
+      critical: { color: 'var(--red)', text: 'Critical — immediate attention' }
+    };
+    const cond = conditionIcons[data.overall_condition] || conditionIcons.fair;
+
+    card.innerHTML = `
+      <div class="damage-head">
+        <div class="ico">
+          ${isGood
+            ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+            : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'}
+        </div>
+        <div class="text">
+          <div class="ttl">${escapeHtml(data.summary_line || 'AI roof inspection complete')}</div>
+          <div class="sub" style="color: ${cond.color}"><b>${cond.text}</b></div>
+        </div>
+      </div>
+      ${issues.length > 0 ? `
+        <ul class="damage-issues">
+          ${issues.map(i => `
+            <li class="damage-issue ${i.severity || 'medium'}">
+              <span class="sev">${(i.severity || 'M')[0].toUpperCase()}</span>
+              <div>
+                <span class="area">${escapeHtml(i.area || 'Unknown area')}</span>
+                <div class="desc">${escapeHtml(i.description || '')}</div>
+              </div>
+            </li>`).join('')}
+        </ul>
+      ` : ''}
+    `;
+  } catch (e) {
+    card.style.display = 'none';
+  }
+}
+
+// ──────────────────────────────────────────────────
+// ZIP / NEIGHBORHOOD INTEL
+// ──────────────────────────────────────────────────
+async function runZipIntel(address) {
+  const zipMatch = (address || '').match(/\b(\d{5})\b/);
+  if (!zipMatch) return;
+  const zip = zipMatch[1];
+  try {
+    const r = await fetch(`/api/zip-intel?zip=${zip}`);
+    const data = await r.json();
+    if (!data.ok) return;
+    showZipCard(data);
+    // Auto-set fire_zone flag
+    if (data.fire_zone) {
+      const fzEl = document.querySelector('[name="fire_zone"]');
+      if (fzEl) fzEl.checked = true;
+    }
+    // Pre-set HOA hint (custom data attr, no actual field)
+    if (data.hoa_likely) {
+      window.__hoaLikely = true;
+    }
+  } catch (e) { console.warn('zip-intel', e); }
+}
+
+function showZipCard(data) {
+  const card = document.getElementById('zipIntelCard');
+  if (!card) return;
+  card.style.display = 'flex';
+  card.className = 'zip-card' + (data.fire_zone ? ' fire' : '');
+  const fireIcon = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
+  const homeIcon = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
+  const parts = [];
+  parts.push(`<b>${escapeHtml(data.city)}</b> homes average <b>${data.avg_roof_sqft.toLocaleString()} sqft</b>`);
+  if (data.fire_zone) parts.push('⚠ <b>Fire zone</b> — Class A roof required');
+  if (data.hoa_likely) parts.push('🏘 HOA review may apply');
+  if (data.notes) parts.push(escapeHtml(data.notes));
+  card.innerHTML = `<span class="zip-ico">${data.fire_zone ? fireIcon : homeIcon}</span><div class="zip-text">${parts.join(' • ')}</div>`;
+}
+
+// ──────────────────────────────────────────────
+// VOICE
+// ──────────────────────────────────────────────
+const voiceBtn = document.getElementById('voiceBtn');
+const concernsField = document.getElementById('concernsField');
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  const r = new SR();
+  r.continuous = true; r.interimResults = true; r.lang = 'en-US';
+  let base = '';
+  r.onresult = (e) => {
+    let interim = '', final = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) final += t + ' '; else interim += t;
+    }
+    if (final) base += final;
+    concernsField.value = (base + interim).trim();
+  };
+  r.onstart = () => { base = concernsField.value ? concernsField.value + ' ' : ''; voiceBtn.classList.add('recording'); voiceBtn.textContent = '⏹'; };
+  r.onend = () => { voiceBtn.classList.remove('recording'); voiceBtn.textContent = '🎤'; };
+  r.onerror = () => { voiceBtn.classList.remove('recording'); voiceBtn.textContent = '🎤'; };
+  voiceBtn.addEventListener('click', () => { if (voiceBtn.classList.contains('recording')) r.stop(); else try { r.start(); } catch (e) {} });
+} else { voiceBtn.style.display = 'none'; }
+
+// ──────────────────────────────────────────────
+// PHOTO UPLOAD
+// ──────────────────────────────────────────────
+document.getElementById('photoInput').addEventListener('change', async (e) => {
+  for (const file of e.target.files) {
+    if (file.size > 10 * 1024 * 1024) { alert(`${file.name} is too big (max 10 MB).`); continue; }
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      const prev = document.createElement('div');
+      prev.className = 'ppreview analyzing';
+      prev.innerHTML = `<img src="${ev.target.result}"><button type="button" class="rm">×</button>`;
+      document.getElementById('photoPreviews').appendChild(prev);
+      prev.querySelector('.rm').addEventListener('click', () => prev.remove());
+      const fd = new FormData();
+      fd.append('photo', file);
+      try {
+        const r = await fetch('/api/upload-photo', { method: 'POST', body: fd });
+        const data = await r.json();
+        if (data.ok) { photoIds.push(data.photo_id); visionFindings.push(data.findings || {}); prev.className = 'ppreview analyzed'; }
+        else prev.className = 'ppreview';
+      } catch (err) { prev.className = 'ppreview'; }
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// ──────────────────────────────────────────────
+// SUBMIT
+// ──────────────────────────────────────────────
+const loadingStages = [
+  { icon: '🛰', status: 'Locating your roof…', detail: 'Cross-checking Google satellite data', barTo: 18 },
+  { icon: '📐', status: 'Measuring…', detail: 'Calculating square footage and pitch', barTo: 38 },
+  { icon: '⛈', status: 'Checking storm history…', detail: 'NOAA records for your area', barTo: 60 },
+  { icon: '🧠', status: 'Building your price options…', detail: 'GLR pricing engine + AI', barTo: 82 },
+  { icon: '✉', status: 'Almost done…', detail: 'Preparing your estimate', barTo: 95 }
+];
+async function runLoading() {
+  for (const stage of loadingStages) {
+    document.getElementById('loadingIcon').textContent = stage.icon;
+    document.getElementById('loadingStatus').textContent = stage.status;
+    document.getElementById('loadingDetail').textContent = stage.detail;
+    document.getElementById('loadingBar').style.width = stage.barTo + '%';
+    await new Promise(r => setTimeout(r, 1100));
+  }
+}
+
+document.getElementById('submitBtn').addEventListener('click', async (e) => {
+  e.preventDefault();
+  if (!validateStep(3)) return;
+  
+  // Validate hCaptcha
+  const captchaToken = hcaptcha?.getResponse?.();
+  if (!captchaToken) {
+    alert('Please complete the CAPTCHA to continue.');
+    return;
+  }
+  
+  const submit = e.target;
+  submit.disabled = true;
+  submit.textContent = 'Calculating…';
+
+  document.getElementById('visionFindingsInput').value = JSON.stringify(visionFindings);
+  document.getElementById('photoIdsInput').value = JSON.stringify(photoIds);
+
+  goToStep(4);
+  const animPromise = runLoading();
+
+  const data = {};
+  document.querySelectorAll('[name]').forEach(el => {
+    if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) data[el.name] = el.value; }
+    else if (el.value) data[el.name] = el.value;
+  });
+  if (!data.has_solar) data.has_solar = '0';
+  if (!data.has_skylights) data.has_skylights = '0';
+  data.h_captcha_token = captchaToken;
+
+  try {
+    const [, resp] = await Promise.all([
+      animPromise,
+      fetch('/api/estimate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    ]);
+    const json = await resp.json();
+    if (!resp.ok || !json.ok) throw new Error(json.error || 'Network error');
+    document.getElementById('loadingBar').style.width = '100%';
+    await new Promise(r => setTimeout(r, 400));
+    showResult(json);
+  } catch (err) {
+    alert('Sorry, we hit a snag: ' + err.message + '\n\nPlease call us at (626) 257-5714.');
+    submit.disabled = false;
+    submit.textContent = 'Get My 3 Price Options →';
+    goToStep(3);
+  }
+});
+
+async function loadFinancing(amount) {
+  if (!amount || amount < 1000) return;
+  try {
+    const r = await fetch('/api/financing?amount=' + amount);
+    const data = await r.json();
+    if (!data.ok || !data.options) return;
+    const grid = document.getElementById('financingGrid');
+    grid.innerHTML = data.options.map((o, i) => `
+      <div class="fin-opt${i === 1 ? ' selected' : ''}" data-months="${o.months}">
+        <div class="fin-amt">$${o.monthly_payment}<small>/mo</small></div>
+        <div class="fin-term">${o.label} • ${o.apr}% APR</div>
+      </div>
+    `).join('');
+    grid.querySelectorAll('.fin-opt').forEach(el => {
+      el.addEventListener('click', () => {
+        grid.querySelectorAll('.fin-opt').forEach(x => x.classList.remove('selected'));
+        el.classList.add('selected');
+      });
+    });
+    document.getElementById('financingWidget').style.display = 'block';
+  } catch (e) { console.warn('financing', e); }
+}
+
+function showResult(json) {
+  const low = json.estimate_low, mid = json.estimate_recommended, high = json.estimate_high;
+  // Monthly payment at 84 months / 8.49% APR (matches financing default)
+  const monthly = (amt) => {
+    const r = 0.0849 / 12, n = 84;
+    return Math.round((amt * r) / (1 - Math.pow(1 + r, -n)));
+  };
+  const tiers = [
+    {
+      name: 'Essential',
+      tagline: 'Reliable Protection, Honest Price.',
+      price: low,
+      desc: 'Solid GAF system — built to outlast your mortgage. 50-year material warranty included.',
+      groups: [
+        { title: 'Scope of Work', items: [
+          'Complete tear-off of existing roof',
+          'Partial wood replacement (rotted/damaged decking)',
+          '<b>GAF FeltBuster®</b> synthetic underlayment',
+          '<b>GAF Pro-Start®</b> starter shingles',
+          '<b>GAF Timberline® HDZ RS Reflector Series</b> shingles',
+          'Perimeter edge metal flashing',
+          'New low-profile attic vents',
+          'New plumbing flashing (painted to match)',
+          '<b>GAF TimberCrest®</b> ridge cap shingles'
+        ]},
+        { title: 'GAF System Plus® Warranty', items: [
+          '10-year workmanship warranty',
+          '<b>50-year</b> System Plus® material warranty',
+          'Unlimited wind coverage',
+          'Transferable'
+        ]},
+        { title: 'GLR Difference', items: [
+          'Dedicated Project Manager + CompanyCam photos',
+          'Year-1 Bulletproof Promise ($1,000 payout)',
+          'Free Roof Inspection Report (yours to keep)'
+        ]}
+      ]
+    },
+    {
+      name: 'Protected',
+      tagline: 'Full GAF System + Golden Pledge® Warranty.',
+      price: mid,
+      desc: 'Our most popular system — industry\'s best transferable warranty.',
+      groups: [
+        { title: 'Scope of Work', items: [
+          'Complete tear-off of existing roof',
+          'Partial wood replacement (rotted/damaged decking)',
+          '<b>GAF StormGuard®</b> leak barrier in all valleys',
+          '<b>GAF Tiger Paw™</b> synthetic underlayment',
+          '<b>GAF Pro-Start®</b> starter shingles',
+          '<b>GAF Timberline® HDZ RS Reflector Series</b> shingles',
+          'Perimeter edge metal flashing',
+          'New low-profile attic vents',
+          'New plumbing flashing (painted to match)',
+          '<b>GAF Cobra®</b> ridge vent for proper attic ventilation',
+          '<b>GAF Seal-A-Ridge®</b> ridge cap shingles'
+        ]},
+        { title: 'GAF Golden Pledge® Warranty', items: [
+          '<b>25-year</b> Golden Pledge® workmanship warranty',
+          '<b>50-year</b> Golden Pledge® material (non-prorated)',
+          'Unlimited wind coverage',
+          '<b>Fully transferable</b> to next homeowner'
+        ]},
+        { title: 'GLR Difference', items: [
+          'Dedicated Project Manager + CompanyCam photos',
+          'Metal flashings (not rubber) at all penetrations',
+          'Free 5-year annual roof check-ins',
+          'Year-1 Bulletproof Promise ($1,000 payout)',
+          'Free Roof Inspection Report (yours to keep)'
+        ]}
+      ],
+      recommended: true
+    },
+    {
+      name: 'Heritage',
+      tagline: 'Designer Look with Maximum Protection.',
+      price: high,
+      desc: 'Premium curb appeal + Class 4 impact rating earns 15-30% insurance discount.',
+      groups: [
+        { title: 'Scope of Work', items: [
+          'Complete tear-off of existing roof',
+          'Partial wood replacement (rotted/damaged decking)',
+          '<b>GAF StormGuard®</b> leak barrier in all valleys',
+          '<b>GAF Tiger Paw™</b> synthetic underlayment',
+          '<b>GAF Pro-Start®</b> starter shingles',
+          '<b>GAF Grand Sequoia®</b> designer shingles',
+          'Perimeter edge metal flashing',
+          'New low-profile attic vents',
+          'New plumbing flashing (painted to match)',
+          '<b>GAF Cobra®</b> ridge vent for proper attic ventilation',
+          '<b>GAF TimberCrest®</b> premium ridge cap shingles'
+        ]},
+        { title: 'GAF Golden Pledge® Warranty', items: [
+          '<b>25-year</b> Golden Pledge® workmanship warranty',
+          '<b>50-year</b> Golden Pledge® material (non-prorated)',
+          '<b>Class 4 impact rated</b> — insurance discount eligible',
+          'Unlimited wind coverage',
+          'Fully transferable to next homeowner'
+        ]},
+        { title: 'GLR Heritage Extras', items: [
+          '<b>Cool Roof</b> Title-24 rated ($150-250/yr energy savings)',
+          'Drone aerial inspection report',
+          'Insurance claim liaison + full documentation',
+          'Free 5-year annual maintenance check-ins',
+          'Year-1 Bulletproof Promise ($1,000 payout)',
+          'Free Roof Inspection Report (yours to keep)'
+        ]}
+      ]
+    }
+  ];
+  document.getElementById('tierCards').innerHTML = tiers.map(t => `
+    <div class="tier-card${t.recommended ? ' recommended' : ''}">
+      <div class="tier-name">${t.name}</div>
+      <div style="font-size: 13px; color: var(--ink-700); font-weight: 700; margin-bottom: 4px; letter-spacing: -0.2px;">${t.tagline}</div>
+      <div class="tier-monthly">$${monthly(t.price)}<small>/mo</small></div>
+      <div class="tier-total">or <b>$${t.price.toLocaleString()}</b> paid in full</div>
+      <div class="tier-pricerange-small">84 mo • 8.49% APR • $0 down • ~$${Math.round(monthly(t.price)/30)}/day</div>
+      <div class="tier-desc">${t.desc}</div>
+      ${(t.groups || []).map(g => `
+        <div class="tier-group">
+          <div class="tier-group-head">${g.title}</div>
+          <ul class="tier-features">${g.items.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>`).join('')}
+      <div class="tier-cta">${t.recommended ? 'Recommended for your home' : 'Get full details'}</div>
+    </div>`).join('');
+
+  if (json.storm_opportunity) {
+    const sa = document.getElementById('stormAlert');
+    sa.style.display = 'block';
+    sa.innerHTML = `⚡ <strong>Heads up:</strong> NOAA shows ${json.storm_count} significant storm event${json.storm_count === 1 ? '' : 's'} in your area in the last 2 years. <strong>You may qualify for an insurance claim</strong> — our specialist can help.`;
+  }
+  document.getElementById('narrative').textContent = json.narrative;
+  document.getElementById('nextSteps').innerHTML = `<strong>Check your email.</strong>Your full estimate PDF is on its way.<br>${json.next_steps || ''}<small>Want it sooner? Call <a href="tel:6262575714">(626) 257-5714</a></small>`;
+
+  // ━━ Financing widget ━━
+  loadFinancing(mid);
+
+  // ━━ Video testimonial click handlers (placeholder — will later open modal with real videos) ━━
+  document.querySelectorAll('.video-card').forEach(c => {
+    c.addEventListener('click', () => {
+      const name = c.dataset.video;
+      alert('Video coming soon — we\'re filming with ' + name.charAt(0).toUpperCase() + name.slice(1) + ' next week.');
+    });
+  });
+  goToStep(5);
+  document.querySelectorAll('.pstep').forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+}
+</script>
+</body>
+</html>

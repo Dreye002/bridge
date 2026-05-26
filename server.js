@@ -1356,6 +1356,53 @@ async function handleRequest(req, res) {
     return sendJson(res, 200, { ok: true, message: 'Your estimate has been removed from our system.' });
   }
 
+  // GET /api/reviews — return testimonials (public, no auth)
+  if (pathname === '/api/reviews' && method === 'GET') {
+    const reviewsPath = path.join(DATA_DIR, 'reviews.json');
+    if (fs.existsSync(reviewsPath)) {
+      const reviews = JSON.parse(fs.readFileSync(reviewsPath, 'utf8'));
+      return sendJson(res, 200, reviews);
+    }
+    return sendJson(res, 200, []);
+  }
+
+  // GET /api/team — return team members (public, no auth)
+  if (pathname === '/api/team' && method === 'GET') {
+    const teamData = [
+      {
+        name: 'David Reyes',
+        title: 'CEO',
+        bio: 'Born and raised in Pasadena. 10+ years hands-on roofing experience. Building on family legacy.',
+        img: '/team/david.jpg'
+      },
+      {
+        name: 'Justin Eckhart',
+        title: 'Sales & Growth Leader',
+        bio: 'Pasadena native, UCLA grad. Drives sales & operations. Focused on customer satisfaction.',
+        img: '/team/justin.jpg'
+      },
+      {
+        name: 'Eric Ramirez',
+        title: 'Production Manager',
+        bio: 'Oversees projects, crews, materials. Ensures smooth execution from day one to final sweep.',
+        img: '/team/eric.jpg'
+      },
+      {
+        name: 'Michael Padilla',
+        title: 'Project Manager',
+        bio: 'UCLA grad. Manages 100s of projects. Knows LA roofs inside and out. Clear communication.',
+        img: '/team/michael.jpg'
+      },
+      {
+        name: 'Santiago Padilla',
+        title: 'Project Manager',
+        bio: 'Bilingual (English/Spanish). Sets clear plans, keeps timelines honest, photo updates daily.',
+        img: '/team/santiago.jpg'
+      }
+    ];
+    return sendJson(res, 200, teamData);
+  }
+
   // Static file serving from public/
   if (method === 'GET') {
     let filePath;
