@@ -1266,20 +1266,47 @@
       window.scrollTo({ top: document.querySelector('.form-container').offsetTop - 50, behavior: 'smooth' });
     }
 
+    // Capture marketing attribution on page load (gclid/UTM persisted to localStorage so they
+    //  survive multi-step funnels and refreshes). Added 2026-05-26 for Google Ads Enhanced Conversions.
+    (function captureAttribution() {
+      const params = new URLSearchParams(window.location.search);
+      const attribution = JSON.parse(localStorage.getItem('glr_attribution') || '{}');
+      ['gclid','fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => {
+        const v = params.get(k);
+        if (v) attribution[k] = v;
+      });
+      if (!attribution.referrer_url && document.referrer) attribution.referrer_url = document.referrer;
+      if (!attribution.landing_url) attribution.landing_url = window.location.href;
+      localStorage.setItem('glr_attribution', JSON.stringify(attribution));
+      window.__glr_attribution = attribution;
+    })();
+
     document.getElementById('estimate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const attribution = window.__glr_attribution || JSON.parse(localStorage.getItem('glr_attribution') || '{}');
+      const addressVal = document.getElementById('address').value.trim();
+      const cityVal = document.getElementById('city').value.trim();
+      const zipVal = document.getElementById('zipcode').value.trim();
+      // Server expects customer_*/property_address shape
       const data = {
-        address: document.getElementById('address').value,
-        city: document.getElementById('city').value,
-        zipcode: document.getElementById('zipcode').value,
-        propertyType: document.getElementById('propertyType').value,
-        roofMaterial: document.getElementById('roofMaterial').value,
-        sqft: document.getElementById('sqft').value,
-        concerns: document.getElementById('concerns').value,
-        timeline: document.getElementById('timeline').value,
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value
+        customer_name:    document.getElementById('name').value.trim(),
+        customer_email:   document.getElementById('email').value.trim(),
+        customer_phone:   document.getElementById('phone').value.trim(),
+        property_address: addressVal + (cityVal ? ', ' + cityVal : '') + (zipVal ? ' ' + zipVal : ''),
+        property_type:    document.getElementById('propertyType').value,
+        roof_material:    document.getElementById('roofMaterial').value,
+        estimated_sqft:   document.getElementById('sqft').value,
+        concerns_verbatim:document.getElementById('concerns').value,
+        timeline:         document.getElementById('timeline').value,
+        // Google Ads attribution
+        gclid:        attribution.gclid || null,
+        fbclid:       attribution.fbclid || null,
+        utm_source:   attribution.utm_source || null,
+        utm_medium:   attribution.utm_medium || null,
+        utm_campaign: attribution.utm_campaign || null,
+        utm_content:  attribution.utm_content || null,
+        utm_term:     attribution.utm_term || null,
+        referrer_url: attribution.referrer_url || null
       };
       try {
         const response = await fetch('/api/estimate', {

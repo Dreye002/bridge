@@ -146,7 +146,19 @@ const migrations = [
   { col: 'lng', type: 'REAL' },
   { col: 'contacted_at', type: 'INTEGER' },
   { col: 'converted_at', type: 'INTEGER' },
-  { col: 'notes', type: 'TEXT' }
+  { col: 'notes', type: 'TEXT' },
+  // Google Ads attribution (added 2026-05-26 when Enhanced Conversions wired)
+  { col: 'gclid', type: 'TEXT' },
+  { col: 'fbclid', type: 'TEXT' },
+  { col: 'utm_source', type: 'TEXT' },
+  { col: 'utm_medium', type: 'TEXT' },
+  { col: 'utm_campaign', type: 'TEXT' },
+  { col: 'utm_content', type: 'TEXT' },
+  { col: 'utm_term', type: 'TEXT' },
+  { col: 'referrer_url', type: 'TEXT' },
+  { col: 'gads_conversion_uploaded_at', type: 'INTEGER' },
+  { col: 'gads_conversion_status', type: 'TEXT' },
+  { col: 'gads_conversion_error', type: 'TEXT' }
 ];
 migrations.forEach(m => {
   if (!existingCols.includes(m.col)) {
@@ -729,6 +741,56 @@ This is an instant estimate based on the information provided. A GLR specialist 
 }
 
 // ── Notify David (announce to Discord/Slack/email) ──────────────────────────
+// ── Google Ads Enhanced Conversion upload (LIVE 2026-05-26) ────────────────
+// Fires after every lead-form submit. Uses gclid if captured, else hashed
+// email+phone enhanced match. Non-blocking — errors are swallowed and logged.
+let _gadsConv = null;
+function getGadsConv() {
+  if (_gadsConv) return _gadsConv;
+  try {
+    const GoogleAdsConversions = require('./google-ads-conversions');
+    _gadsConv = new GoogleAdsConversions();
+  } catch (e) {
+    console.error('[gads-conv] module load failed:', e.message);
+    _gadsConv = { configured: false };
+  }
+  return _gadsConv;
+}
+
+async function uploadGoogleAdsLeadConversion(estimateId, input, pricing) {
+  const gads = getGadsConv();
+  if (!gads.configured) {
+    db.prepare('UPDATE estimates SET gads_conversion_status=? WHERE id=?').run('skipped:not_configured', estimateId);
+    return;
+  }
+  // Skip if neither gclid nor PII available — nothing to match on
+  if (!input.gclid && !input.customer_email && !input.customer_phone) {
+    db.prepare('UPDATE estimates SET gads_conversion_status=? WHERE id=?').run('skipped:no_match_data', estimateId);
+    return;
+  }
+  const [firstName, ...rest] = String(input.customer_name || '').trim().split(/\s+/);
+  const lastName = rest.join(' ') || null;
+  const result = await gads.uploadLeadFormSubmit({
+    gclid: input.gclid || null,
+    email: input.customer_email || null,
+    phone: input.customer_phone || null,
+    firstName: firstName || null,
+    lastName,
+    street: input.property_address || null,
+    conversionValue: pricing?.estimate_target || pricing?.estimate_recommended || 1,
+    orderId: 'bridge-' + estimateId,
+  });
+  if (result.success) {
+    db.prepare('UPDATE estimates SET gads_conversion_uploaded_at=?, gads_conversion_status=? WHERE id=?')
+      .run(Date.now(), 'uploaded', estimateId);
+    console.log(`[gads-conv] uploaded estimate=${estimateId} gclid=${input.gclid ? 'yes' : 'no'} value=$${pricing?.estimate_target || 1}`);
+  } else {
+    db.prepare('UPDATE estimates SET gads_conversion_status=?, gads_conversion_error=? WHERE id=?')
+      .run('failed', (result.error || 'unknown').slice(0, 500), estimateId);
+    console.log(`[gads-conv] failed estimate=${estimateId} error=${result.error}`);
+  }
+}
+
 async function notifyDavid(estimateId, input, pricing, leadScore) {
   // SEC-A5: Safe logging to stdout (no PII)
   const summary = `🆕 NEW INSTANT ESTIMATE — ${leadScore.tier}
@@ -888,7 +950,8 @@ async function handleRequest(req, res) {
           estimate_narrative, skill_used, ai_reasoning,
           ip_address, user_agent,
           noaa_storm_events, storm_opportunity, lat, lng,
-          map_polygon, auto_detected_sqft
+          map_polygon, auto_detected_sqft,
+          gclid, fbclid, utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer_url
         ) VALUES (
           @id, @created_at, @customer_name, @customer_email, @customer_phone,
           @property_address, @property_type, @roof_material, @roof_age_years,
@@ -899,7 +962,8 @@ async function handleRequest(req, res) {
           @estimate_narrative, @skill_used, @ai_reasoning,
           @ip_address, @user_agent,
           @noaa_storm_events, @storm_opportunity, @lat, @lng,
-          @map_polygon, @auto_detected_sqft
+          @map_polygon, @auto_detected_sqft,
+          @gclid, @fbclid, @utm_source, @utm_medium, @utm_campaign, @utm_content, @utm_term, @referrer_url
         )
       `).run({
         id, created_at: now,
@@ -935,11 +999,22 @@ async function handleRequest(req, res) {
         lat: geo?.lat || null,
         lng: geo?.lng || null,
         map_polygon: input.map_polygon || null,
-        auto_detected_sqft: parseInt(input.auto_detected_sqft) || null
+        auto_detected_sqft: parseInt(input.auto_detected_sqft) || null,
+        gclid: input.gclid || null,
+        fbclid: input.fbclid || null,
+        utm_source: input.utm_source || null,
+        utm_medium: input.utm_medium || null,
+        utm_campaign: input.utm_campaign || null,
+        utm_content: input.utm_content || null,
+        utm_term: input.utm_term || null,
+        referrer_url: input.referrer_url || (req.headers['referer'] || null)
       });
 
       // Notify David asynchronously
       notifyDavid(id, input, pricing, leadScore).catch(e => console.error('[notify] error:', e));
+
+      // Fire Google Ads Enhanced Conversion (Lead Form Submit) — non-blocking
+      uploadGoogleAdsLeadConversion(id, input, pricing).catch(e => console.error('[gads-conv] error:', e.message));
 
       return sendJson(res, 200, {
         ok: true,
