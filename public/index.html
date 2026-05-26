@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Get your roof estimate in minutes with AI-powered damage detection. Green Ladder Roofing - 20+ years expertise, 1000+ happy customers.">
   <title>Green Ladder Roofing | AI-Powered Roof Estimates</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -13,9 +14,9 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.6;
-      color: #333;
+      color: #122b21;
     }
 
     .container {
@@ -24,81 +25,214 @@
       padding: 0 20px;
     }
 
-    /* HERO SECTION */
+    /* ────────────────────────────────────────────────────────────────────────
+       PREFERRED COLOR PALETTE
+       ──────────────────────────────────────────────────────────────────────── */
+    :root {
+      --primary-green: #194331;
+      --light-green: #13583f;
+      --cream: #f5ead7;
+      --tan: #ece8df;
+      --tan-border: #e0dbd1;
+      --button-text: #f8f6f1;
+      --dark-text: #122b21;
+      --muted-text: #555555;
+    }
+
+    /* STICKY HEADER */
+    header {
+      background: white;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--tan-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-weight: 700;
+      color: var(--primary-green);
+      font-size: 1.3rem;
+    }
+
+    header .phone {
+      color: var(--primary-green);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    header .phone:hover {
+      text-decoration: underline;
+    }
+
+    /* ────────────────────────────────────────────────────────────────────────
+       HERO SECTION — Preferred's trusted aesthetic
+       ──────────────────────────────────────────────────────────────────────── */
     .hero {
-      background: linear-gradient(135deg, #1a472a 0%, #2d6a47 100%);
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
       color: white;
       padding: 80px 20px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(hsla(155, 45%, 10%, 0.82), hsla(155, 45%, 8%, 0.92));
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-content h1 {
-      font-size: 3.5rem;
+      font-size: 3.2rem;
       font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       line-height: 1.2;
     }
 
-    .hero-content .subhead {
-      font-size: 1.3rem;
-      margin-bottom: 40px;
-      opacity: 0.95;
+    .hero-content h1 .italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
     }
 
+    .hero-content .subhead {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    /* Urgency badge in hero */
+    .urgency-badge {
+      display: inline-block;
+      background: #d4af37;
+      color: var(--primary-green);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    /* Trust bullets under hero */
+    .trust-bullets {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 40px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .trust-bullets span {
+      margin: 0 15px;
+    }
+
+    .trust-bullets span:first-child::before {
+      content: '✓ ';
+      color: #d4af37;
+    }
+
+    .trust-bullets span:nth-child(2)::before,
+    .trust-bullets span:nth-child(3)::before {
+      content: '· ';
+      margin-right: 5px;
+    }
+
+    /* CTA Button */
     .cta-button {
       display: inline-block;
-      background: #ff6b35;
-      color: white;
-      padding: 16px 40px;
-      border-radius: 6px;
-      font-size: 1.1rem;
+      background: var(--primary-green);
+      color: var(--button-text);
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
       transition: background 0.3s ease;
-      margin: 10px 10px;
+      margin: 10px;
     }
 
     .cta-button:hover {
-      background: #e55a24;
+      background: #0f2b20;
     }
 
-    .phone-hero {
-      margin-top: 30px;
-    }
-
-    .phone-hero a {
-      color: white;
-      font-size: 1.4rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .phone-hero a:hover {
-      text-decoration: underline;
-    }
-
-    /* FORM SECTION */
+    /* ────────────────────────────────────────────────────────────────────────
+       FORM SECTION — Preferred's form card discipline
+       ──────────────────────────────────────────────────────────────────────── */
     .form-section {
       padding: 60px 20px;
-      background: #f9f9f9;
+      background: var(--cream);
     }
 
     .form-section h2 {
       text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 40px;
-      color: #1a472a;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+
+    /* Response promise (bolded above form) */
+    .response-promise {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--primary-green);
+      font-weight: 600;
+      margin-bottom: 30px;
+      letter-spacing: 0.3px;
+    }
+
+    .response-promise::before {
+      content: '✓ ';
+      color: #d4af37;
+      margin-right: 5px;
     }
 
     .form-container {
-      max-width: 600px;
+      max-width: 550px;
       margin: 0 auto;
       background: white;
       padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    /* Credential stamp INSIDE form card */
+    .credential-stamp {
+      background: var(--tan);
+      border: 1px solid var(--tan-border);
       border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dark-text);
+    }
+
+    .credential-stamp::before {
+      content: '🛡 ';
+      margin-right: 5px;
     }
 
     .form-step {
@@ -109,26 +243,43 @@
       display: block;
     }
 
-    .form-group {
+    .form-step h3 {
+      color: var(--primary-green);
       margin-bottom: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
     }
 
     .form-group label {
       display: block;
-      font-weight: 600;
+      font-weight: 500;
       margin-bottom: 8px;
-      color: #333;
+      color: var(--dark-text);
+      font-size: 0.95rem;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-family: inherit;
+      padding: 10.4px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark-text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(25, 67, 49, 0.1);
     }
 
     .form-group textarea {
@@ -136,69 +287,66 @@
       min-height: 100px;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: #2d6a47;
-      box-shadow: 0 0 0 3px rgba(45, 106, 71, 0.1);
-    }
-
     .consent-label {
       display: flex;
       align-items: flex-start;
-      font-weight: normal;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--dark-text);
     }
 
     .consent-label input {
       width: auto;
       margin-right: 10px;
       margin-top: 4px;
+      cursor: pointer;
     }
 
     .form-buttons {
       display: flex;
       justify-content: space-between;
       gap: 15px;
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
     .form-buttons button {
       flex: 1;
-      padding: 14px;
+      padding: 12px;
       border: none;
-      border-radius: 6px;
-      font-size: 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
     }
 
     .btn-prev {
-      background: #ddd;
-      color: #333;
+      background: var(--tan);
+      color: var(--dark-text);
+      border: 1px solid var(--tan-border);
     }
 
     .btn-prev:hover {
-      background: #bbb;
+      background: var(--tan-border);
     }
 
     .btn-next,
     .btn-submit {
-      background: #2d6a47;
-      color: white;
+      background: var(--primary-green);
+      color: var(--button-text);
       flex: 2;
     }
 
     .btn-next:hover,
     .btn-submit:hover {
-      background: #1a472a;
+      background: #0f2b20;
     }
 
     .form-progress {
       display: flex;
       gap: 8px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       justify-content: center;
     }
 
@@ -207,62 +355,113 @@
       height: 12px;
       border-radius: 50%;
       background: #ddd;
+      transition: background 0.3s;
     }
 
     .progress-dot.active {
-      background: #2d6a47;
+      background: var(--primary-green);
     }
 
-    .result-card {
-      background: #f0f8f5;
-      border: 2px solid #2d6a47;
-      border-radius: 8px;
-      padding: 30px;
+    /* ────────────────────────────────────────────────────────────────────────
+       PROCESS RIBBON — Preferred's 3-step visual
+       ──────────────────────────────────────────────────────────────────────── */
+    .process-ribbon {
+      background: white;
+      padding: 50px 20px;
+      border-top: 1px solid var(--tan-border);
+      border-bottom: 1px solid var(--tan-border);
+    }
+
+    .process-steps {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
       text-align: center;
-      margin: 30px 0;
     }
 
-    .result-card h3 {
-      color: #1a472a;
+    .process-step {
+      padding: 20px;
+    }
+
+    .step-icon {
+      font-size: 3rem;
       margin-bottom: 15px;
     }
 
-    .result-card .estimate-price {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #ff6b35;
-      margin: 20px 0;
-    }
-
-    .result-card p {
-      color: #555;
+    .process-step h4 {
+      color: var(--primary-green);
+      font-size: 1.1rem;
       margin-bottom: 10px;
+      font-weight: 600;
     }
 
-    /* TRUST SIGNALS */
-    .trust {
-      background: white;
-      padding: 50px 20px;
-      border-top: 1px solid #eee;
-      border-bottom: 1px solid #eee;
+    .process-step p {
+      color: var(--muted-text);
+      font-size: 0.9rem;
+      line-height: 1.5;
     }
 
-    .trust-badges {
-      max-width: 1200px;
+    /* ────────────────────────────────────────────────────────────────────────
+       CREW PHOTO SECTION — Highest trust visual
+       ──────────────────────────────────────────────────────────────────────── */
+    .crew-section {
+      padding: 80px 20px;
+      background: var(--cream);
+    }
+
+    .crew-container {
+      max-width: 1000px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 30px;
-      text-align: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
     }
 
-    .trust-badges div {
-      font-weight: 600;
-      color: #1a472a;
-      font-size: 1.1rem;
+    .crew-photo {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     }
 
-    /* TEAM SECTION */
+    .crew-photo img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .crew-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--primary-green);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .crew-text p {
+      color: var(--muted-text);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .crew-text .stat {
+      background: white;
+      padding: 15px;
+      border-left: 4px solid var(--primary-green);
+      margin: 15px 0;
+      font-weight: 500;
+      color: var(--dark-text);
+    }
+
+    /* ────────────────────────────────────────────────────────────────────────
+       TEAM SECTION
+       ──────────────────────────────────────────────────────────────────────── */
     .team {
       padding: 80px 20px;
       background: white;
@@ -270,15 +469,16 @@
 
     .team h2 {
       text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 60px;
-      color: #1a472a;
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      color: var(--primary-green);
+      font-weight: 600;
     }
 
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 35px;
       max-width: 1200px;
       margin: 0 auto;
     }
@@ -294,55 +494,60 @@
 
     .team-card img {
       width: 100%;
-      height: 300px;
+      height: 250px;
       object-fit: cover;
       border-radius: 8px;
-      margin-bottom: 20px;
-      background: #f0f0f0;
+      margin-bottom: 15px;
+      background: var(--tan);
     }
 
     .team-card h3 {
-      font-size: 1.4rem;
-      color: #1a472a;
+      font-size: 1.1rem;
+      color: var(--primary-green);
       margin-bottom: 5px;
+      font-weight: 600;
     }
 
     .team-card .title {
-      color: #ff6b35;
-      font-weight: 600;
-      margin-bottom: 15px;
+      color: #d4af37;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
     }
 
     .team-card p {
-      color: #666;
-      font-size: 0.95rem;
+      color: var(--muted-text);
+      font-size: 0.85rem;
       line-height: 1.5;
     }
 
-    /* REVIEWS SECTION */
+    /* ────────────────────────────────────────────────────────────────────────
+       REVIEWS SECTION
+       ──────────────────────────────────────────────────────────────────────── */
     .reviews {
-      background: #f9f9f9;
+      background: var(--cream);
       padding: 80px 20px;
     }
 
     .reviews h2 {
       text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-      color: #1a472a;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: var(--primary-green);
+      font-weight: 600;
     }
 
     .rating {
       text-align: center;
-      font-size: 1.3rem;
+      font-size: 1.1rem;
       font-weight: 600;
-      color: #ff6b35;
+      color: var(--primary-green);
       margin-bottom: 50px;
     }
 
     #reviews-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 30px;
       max-width: 1200px;
       margin: 0 auto;
@@ -350,36 +555,40 @@
 
     .review-card {
       background: white;
-      padding: 30px;
+      padding: 25px;
       border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     .review-stars {
-      color: #ff6b35;
-      font-size: 1.1rem;
-      margin-bottom: 15px;
+      color: #d4af37;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
 
     .review-text {
-      color: #555;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      color: var(--muted-text);
+      font-size: 0.9rem;
+      margin-bottom: 15px;
       line-height: 1.6;
+      font-weight: 400;
     }
 
     .review-author {
       font-weight: 600;
-      color: #1a472a;
-      margin-bottom: 5px;
+      color: var(--dark-text);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
     }
 
     .review-service {
       color: #999;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
-    /* GALLERY SECTION */
+    /* ────────────────────────────────────────────────────────────────────────
+       GALLERY SECTION
+       ──────────────────────────────────────────────────────────────────────── */
     .gallery {
       padding: 80px 20px;
       background: white;
@@ -387,20 +596,19 @@
 
     .gallery h2 {
       text-align: center;
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       margin-bottom: 60px;
-      color: #1a472a;
+      color: var(--primary-green);
+      font-weight: 600;
     }
 
     .gallery-carousel {
-      max-width: 1000px;
+      max-width: 900px;
       margin: 0 auto;
-      position: relative;
     }
 
     .gallery-item {
       display: none;
-      text-align: center;
     }
 
     .gallery-item.active {
@@ -414,21 +622,24 @@
     }
 
     .gallery-item-info {
-      background: #f9f9f9;
-      padding: 20px;
+      background: var(--cream);
+      padding: 25px;
       border-radius: 8px;
+      border-left: 4px solid var(--primary-green);
     }
 
     .gallery-item-type {
       font-weight: 600;
-      color: #1a472a;
+      color: var(--primary-green);
       margin-bottom: 10px;
+      font-size: 0.95rem;
     }
 
     .gallery-item-quote {
-      color: #666;
+      color: var(--muted-text);
       font-style: italic;
-      margin-bottom: 10px;
+      margin-bottom: 0;
+      font-size: 0.95rem;
     }
 
     .carousel-controls {
@@ -439,17 +650,18 @@
     }
 
     .carousel-btn {
-      background: #2d6a47;
-      color: white;
+      background: var(--primary-green);
+      color: var(--button-text);
       border: none;
       padding: 10px 20px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
     }
 
     .carousel-btn:hover {
-      background: #1a472a;
+      background: #0f2b20;
     }
 
     .carousel-dots {
@@ -468,82 +680,85 @@
     }
 
     .dot.active {
-      background: #2d6a47;
+      background: var(--primary-green);
     }
 
-    /* OFFERS SECTION */
+    /* ────────────────────────────────────────────────────────────────────────
+       OFFERS & FAQ
+       ──────────────────────────────────────────────────────────────────────── */
     .offers {
-      background: linear-gradient(135deg, #1a472a 0%, #2d6a47 100%);
+      background: var(--primary-green);
       color: white;
-      padding: 80px 20px;
+      padding: 60px 20px;
     }
 
     .offers h2 {
       text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 60px;
+      font-size: 2rem;
+      margin-bottom: 50px;
     }
 
     .offer-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
       max-width: 1200px;
       margin: 0 auto;
     }
 
     .offer {
       background: rgba(255,255,255,0.1);
-      padding: 40px;
+      padding: 30px;
       border-radius: 8px;
       text-align: center;
-      font-size: 1.2rem;
-      font-weight: 600;
-      border: 2px solid rgba(255,255,255,0.2);
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.2);
     }
 
-    /* FAQ SECTION */
     .faq {
       padding: 80px 20px;
-      background: white;
+      background: var(--cream);
     }
 
     .faq h2 {
       text-align: center;
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       margin-bottom: 60px;
-      color: #1a472a;
+      color: var(--primary-green);
+      font-weight: 600;
     }
 
     .faq-grid {
-      max-width: 900px;
+      max-width: 850px;
       margin: 0 auto;
     }
 
     .faq-item {
       margin-bottom: 20px;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid var(--tan-border);
       padding-bottom: 20px;
     }
 
     .faq-question {
       font-weight: 600;
-      color: #1a472a;
+      color: var(--primary-green);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 1rem;
     }
 
     .faq-question:hover {
-      color: #ff6b35;
+      color: var(--light-green);
     }
 
     .faq-answer {
       display: none;
       margin-top: 15px;
-      color: #666;
+      color: var(--muted-text);
       line-height: 1.6;
+      font-size: 0.95rem;
     }
 
     .faq-answer.show {
@@ -551,7 +766,7 @@
     }
 
     .faq-toggle {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       transition: transform 0.3s ease;
     }
 
@@ -559,48 +774,23 @@
       transform: rotate(180deg);
     }
 
-    /* SERVICE AREAS SECTION */
-    .service-areas {
-      background: #f9f9f9;
-      padding: 80px 20px;
-    }
-
-    .service-areas h2 {
-      text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 40px;
-      color: #1a472a;
-    }
-
-    .areas-list {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 30px;
-      text-align: center;
-    }
-
-    .areas-list div {
-      font-weight: 500;
-      color: #555;
-      padding: 15px;
-    }
-
-    /* FOOTER */
+    /* ────────────────────────────────────────────────────────────────────────
+       FOOTER
+       ──────────────────────────────────────────────────────────────────────── */
     footer {
-      background: #1a472a;
+      background: var(--primary-green);
       color: white;
       padding: 40px 20px;
       text-align: center;
     }
 
     footer p {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
     }
 
     footer a {
-      color: #ff6b35;
+      color: #d4af37;
       text-decoration: none;
     }
 
@@ -608,40 +798,16 @@
       text-decoration: underline;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .hero-content h1 {
-        font-size: 2.2rem;
-      }
-
-      .hero-content .subhead {
-        font-size: 1rem;
-      }
-
-      .team-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #reviews-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .offer-cards {
-        grid-template-columns: 1fr;
-      }
-
-      .trust-badges {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* ────────────────────────────────────────────────────────────────────────
+       SUCCESS & ERROR MESSAGES
+       ──────────────────────────────────────────────────────────────────────── */
     .success-message {
       display: none;
       background: #d4edda;
       border: 1px solid #c3e6cb;
       color: #155724;
       padding: 20px;
-      border-radius: 6px;
+      border-radius: 8px;
       margin-bottom: 20px;
       text-align: center;
     }
@@ -656,7 +822,7 @@
       border: 1px solid #f5c6cb;
       color: #721c24;
       padding: 20px;
-      border-radius: 6px;
+      border-radius: 8px;
       margin-bottom: 20px;
       text-align: center;
     }
@@ -664,26 +830,134 @@
     .error-message.show {
       display: block;
     }
+
+    /* ────────────────────────────────────────────────────────────────────────
+       RESPONSIVE
+       ──────────────────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-content .subhead {
+        font-size: 1rem;
+      }
+
+      .trust-bullets span {
+        display: block;
+        margin: 8px 0;
+      }
+
+      .crew-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .crew-photo img {
+        height: 300px;
+      }
+
+      .crew-text h3 {
+        font-size: 1.5rem;
+      }
+
+      .process-steps {
+        gap: 20px;
+      }
+
+      .form-container {
+        padding: 30px 20px;
+      }
+
+      .cta-button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header .container {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.6rem;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+      }
+
+      .form-buttons button {
+        flex: unset;
+      }
+
+      .btn-next {
+        flex: unset;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- HEADER/NAV -->
-  <header style="background: white; padding: 15px 20px; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-      <div style="font-weight: 700; color: #1a472a; font-size: 1.3rem;">Green Ladder Roofing</div>
-      <a href="tel:6267846412" style="color: #ff6b35; font-weight: 600; text-decoration: none;">(626) 784-6412</a>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="logo">Green Ladder Roofing</div>
+      <a href="tel:6267846412" class="phone">(626) 784-6412</a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Get Your Roof Estimate in Minutes, Not Days</h1>
+      <div class="urgency-badge">🌟 Spring Special: $750 Off Your New Roof — Limited Time</div>
+      <h1>Your <span class="italic">honest</span> roof estimate</h1>
       <p class="subhead">AI-powered damage detection + instant pricing from Green Ladder Roofing</p>
+      <div class="trust-bullets">
+        <span>Licensed & Insured</span>
+        <span>160+ Five-Star Reviews</span>
+        <span>8,000+ Homeowners Served</span>
+      </div>
       <a href="#estimate" class="cta-button">Get My Free Estimate →</a>
-      <div class="phone-hero">
-        <a href="tel:6267846412">(626) 784-6412</a>
+    </div>
+  </section>
+
+  <!-- PROCESS RIBBON -->
+  <section class="process-ribbon">
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-icon">🛰️</div>
+        <h4>Scan Your Roof</h4>
+        <p>Satellite + property details detect your roof instantly</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">💰</div>
+        <h4>See Your Range</h4>
+        <p>AI preview shows materials, complexity, and price drivers</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">📞</div>
+        <h4>Get Your Inspection</h4>
+        <p>We call within 1 hour to confirm details & finalize quote</p>
       </div>
     </div>
   </section>
@@ -691,11 +965,17 @@
   <!-- FORM SECTION -->
   <section id="estimate" class="form-section">
     <div class="container">
-      <h2>Start Your Free Estimate</h2>
+      <h2>Get Your Free Estimate</h2>
+      <div class="response-promise">Available today — we respond within 1 hour</div>
+
       <div class="form-container">
+        <div class="credential-stamp">
+          Licensed CSLB #1077296 · Fully Insured · 30+ Years
+        </div>
+
         <div class="success-message" id="successMessage">
           <strong>✓ Estimate Received!</strong><br>
-          We'll contact you within 1 business hour to discuss your roof.
+          We'll contact you within 1 business hour.
         </div>
         <div class="error-message" id="errorMessage"></div>
 
@@ -708,9 +988,9 @@
         </div>
 
         <form id="estimate-form">
-          <!-- STEP 1: ADDRESS -->
+          <!-- STEP 1 -->
           <div class="form-step active">
-            <h3 style="color: #1a472a; margin-bottom: 25px;">What's your address?</h3>
+            <h3>Where is your property?</h3>
             <div class="form-group">
               <label>Street Address</label>
               <input type="text" id="address" placeholder="123 Main St" required>
@@ -728,33 +1008,32 @@
             </div>
           </div>
 
-          <!-- STEP 2: PROPERTY DETAILS -->
+          <!-- STEP 2 -->
           <div class="form-step">
-            <h3 style="color: #1a472a; margin-bottom: 25px;">Tell us about your property</h3>
+            <h3>Tell us about your roof</h3>
             <div class="form-group">
               <label>Property Type</label>
               <select id="propertyType" required>
-                <option value="">Select property type...</option>
+                <option value="">Select...</option>
                 <option value="single_family">Single Family Home</option>
                 <option value="multi_family">Multi-Family</option>
                 <option value="commercial">Commercial</option>
-                <option value="other">Other</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Roof Material (if known)</label>
+              <label>Roof Material</label>
               <select id="roofMaterial" required>
-                <option value="">Select material...</option>
+                <option value="">Select...</option>
                 <option value="asphalt">Asphalt Shingles</option>
                 <option value="tile">Tile</option>
                 <option value="metal">Metal</option>
-                <option value="flat">Flat Roof</option>
+                <option value="flat">Flat</option>
                 <option value="unknown">Not Sure</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Approximate Square Footage</label>
-              <input type="number" id="sqft" placeholder="3000" min="500" required>
+              <label>Square Footage</label>
+              <input type="number" id="sqft" placeholder="3000" required>
             </div>
             <div class="form-buttons">
               <button type="button" class="btn-prev">← Back</button>
@@ -762,12 +1041,12 @@
             </div>
           </div>
 
-          <!-- STEP 3: PHOTOS (OPTIONAL) -->
+          <!-- STEP 3 -->
           <div class="form-step">
-            <h3 style="color: #1a472a; margin-bottom: 25px;">Upload roof photos (optional)</h3>
-            <p style="color: #666; margin-bottom: 20px;">Photos help us provide a more accurate assessment</p>
+            <h3>Upload photos (optional)</h3>
+            <p style="color: var(--muted-text); margin-bottom: 20px; font-size: 0.9rem;">Photos help us refine the estimate</p>
             <div class="form-group">
-              <label>Upload Photo (Max 5MB)</label>
+              <label>Photo</label>
               <input type="file" id="photo" accept="image/*">
             </div>
             <div class="form-buttons">
@@ -776,18 +1055,18 @@
             </div>
           </div>
 
-          <!-- STEP 4: CONCERNS & TIMELINE -->
+          <!-- STEP 4 -->
           <div class="form-step">
-            <h3 style="color: #1a472a; margin-bottom: 25px;">Any concerns or timeline?</h3>
+            <h3>What's your timeline?</h3>
             <div class="form-group">
-              <label>What prompted this estimate? (optional)</label>
-              <textarea id="concerns" placeholder="e.g., Leaks, storm damage, age, maintenance..."></textarea>
+              <label>Why are you getting an estimate?</label>
+              <textarea id="concerns" placeholder="e.g., Leaks, age, maintenance..."></textarea>
             </div>
             <div class="form-group">
-              <label>Timeline</label>
+              <label>When do you need work done?</label>
               <select id="timeline" required>
-                <option value="">Select timeline...</option>
-                <option value="urgent">ASAP (Emergency)</option>
+                <option value="">Select...</option>
+                <option value="urgent">ASAP</option>
                 <option value="soon">Within 2 weeks</option>
                 <option value="month">Within 1 month</option>
                 <option value="flexible">Flexible</option>
@@ -799,9 +1078,9 @@
             </div>
           </div>
 
-          <!-- STEP 5: CONTACT INFO -->
+          <!-- STEP 5 -->
           <div class="form-step">
-            <h3 style="color: #1a472a; margin-bottom: 25px;">Your contact information</h3>
+            <h3>Your contact info</h3>
             <div class="form-group">
               <label>Full Name</label>
               <input type="text" id="name" placeholder="John Doe" required>
@@ -811,16 +1090,16 @@
               <input type="email" id="email" placeholder="john@example.com" required>
             </div>
             <div class="form-group">
-              <label>Phone Number</label>
+              <label>Phone</label>
               <input type="tel" id="phone" placeholder="(626) 555-1234" required>
             </div>
             <div class="form-group consent-label">
               <input type="checkbox" id="sms_consent" required>
-              <label for="sms_consent" style="margin: 0; font-weight: normal;">I consent to receive SMS messages about my roof estimate (TCPA compliant)</label>
+              <label for="sms_consent">I consent to SMS about my estimate (TCPA compliant)</label>
             </div>
             <div class="form-group consent-label">
               <input type="checkbox" id="ai_disclosure" required>
-              <label for="ai_disclosure" style="margin: 0; font-weight: normal;">I understand this estimate uses AI analysis and Google Cloud Vision processing</label>
+              <label for="ai_disclosure">I understand this estimate uses AI & Google Cloud Vision</label>
             </div>
             <div class="form-buttons">
               <button type="button" class="btn-prev">← Back</button>
@@ -832,91 +1111,95 @@
     </div>
   </section>
 
-  <!-- TRUST SIGNALS -->
-  <section class="trust">
-    <div class="trust-badges">
-      <div>✓ GAF Master Elite Certified</div>
-      <div>✓ NRCA Member</div>
-      <div>✓ BBB Accredited</div>
-      <div>✓ 1000+ Happy Customers</div>
-      <div>✓ 20+ Years Expertise</div>
+  <!-- CREW PHOTO SECTION -->
+  <section class="crew-section">
+    <div class="crew-container">
+      <div class="crew-photo">
+        <img src="https://via.placeholder.com/500x400?text=GLR+Crew+Team" alt="Green Ladder Roofing crew">
+      </div>
+      <div class="crew-text">
+        <h3>Real Roofs. Real Crews. Real Numbers.</h3>
+        <p>This is Eric and the Green Ladder team. Born and raised in the San Gabriel Valley, we've been protecting LA homes for over 20 years. We don't use subcontractors — every project is our own crew, our own reputation.</p>
+        <div class="stat">
+          ✓ 8,000+ LA homes protected
+        </div>
+        <div class="stat">
+          ✓ 30+ years family-owned
+        </div>
+        <div class="stat">
+          ✓ All W-2, no subcontractors
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- TEAM SECTION -->
   <section class="team">
-    <div class="container">
-      <h2>Meet Your Roofing Team</h2>
-      <p style="text-align: center; color: #666; margin-bottom: 50px; font-size: 1.1rem;">Local faces. Real names. The same people from your first call to your last nail.</p>
-      <div class="team-grid" id="team-grid"></div>
-    </div>
+    <h2>Meet Your Team</h2>
+    <div class="team-grid" id="team-grid"></div>
   </section>
 
   <!-- REVIEWS SECTION -->
   <section class="reviews">
-    <div class="container">
-      <h2>Real Customers, Real Results</h2>
-      <div class="rating">⭐ 4.9 out of 5 (1000+ reviews)</div>
-      <div id="reviews-grid"></div>
-    </div>
+    <h2>Real Customers, Real Results</h2>
+    <div class="rating">⭐ 4.9 out of 5 (1000+ reviews)</div>
+    <div id="reviews-grid"></div>
   </section>
 
   <!-- GALLERY SECTION -->
   <section class="gallery">
-    <div class="container">
-      <h2>See the Difference Quality Makes</h2>
-      <div class="gallery-carousel">
-        <div class="gallery-item active">
-          <img src="https://via.placeholder.com/800x500?text=Shingle+Replacement" alt="Project 1">
-          <div class="gallery-item-info">
-            <div class="gallery-item-type">Shingle Replacement • 3500 sqft</div>
-            <div class="gallery-item-quote">"Green Ladder delivered exceptional work ahead of schedule." — Robert C., Pasadena</div>
-          </div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://via.placeholder.com/800x500?text=Tile+Roof+Reset" alt="Project 2">
-          <div class="gallery-item-info">
-            <div class="gallery-item-type">Tile Roof Restoration • 2800 sqft</div>
-            <div class="gallery-item-quote">"Professional, responsive, and detail-oriented. They explained everything clearly." — Jennifer L., Glendale</div>
-          </div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://via.placeholder.com/800x500?text=Storm+Damage+Repair" alt="Project 3">
-          <div class="gallery-item-info">
-            <div class="gallery-item-type">Storm Damage Repair • Insurance Claim</div>
-            <div class="gallery-item-quote">"Green Ladder handled the insurance claim without making us jump through hoops." — Sarah T., Pasadena</div>
-          </div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://via.placeholder.com/800x500?text=Commercial+Roof" alt="Project 4">
-          <div class="gallery-item-info">
-            <div class="gallery-item-type">Commercial Roof Replacement • 5000 sqft</div>
-            <div class="gallery-item-quote">"Professional execution on a complex project. Finished on time and to spec." — Michael W., Claremont</div>
-          </div>
-        </div>
-        <div class="gallery-item">
-          <img src="https://via.placeholder.com/800x500?text=Complex+Pitched+Roof" alt="Project 5">
-          <div class="gallery-item-info">
-            <div class="gallery-item-type">Complex Pitched Roof • Multiple Angles</div>
-            <div class="gallery-item-quote">"Other companies said no. Green Ladder delivered outstanding craftsmanship." — James A., Pomona</div>
-          </div>
+    <h2>Before & After</h2>
+    <div class="gallery-carousel">
+      <div class="gallery-item active">
+        <img src="https://via.placeholder.com/800x500?text=Shingle+Roof" alt="Project 1">
+        <div class="gallery-item-info">
+          <div class="gallery-item-type">Shingle Replacement • 3500 sqft</div>
+          <div class="gallery-item-quote">"Exceptional work, ahead of schedule." — Robert C.</div>
         </div>
       </div>
-      <div class="carousel-controls">
-        <button class="carousel-btn" onclick="prevGallery()">← Previous</button>
-        <button class="carousel-btn" onclick="nextGallery()">Next →</button>
+      <div class="gallery-item">
+        <img src="https://via.placeholder.com/800x500?text=Tile+Roof" alt="Project 2">
+        <div class="gallery-item-info">
+          <div class="gallery-item-type">Tile Restoration • 2800 sqft</div>
+          <div class="gallery-item-quote">"Professional, responsive, detail-oriented." — Jennifer L.</div>
+        </div>
       </div>
-      <div class="carousel-dots" id="gallery-dots"></div>
+      <div class="gallery-item">
+        <img src="https://via.placeholder.com/800x500?text=Storm+Damage" alt="Project 3">
+        <div class="gallery-item-info">
+          <div class="gallery-item-type">Storm Damage Repair • Insurance Claim</div>
+          <div class="gallery-item-quote">"They handled everything without hassle." — Sarah T.</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://via.placeholder.com/800x500?text=Commercial" alt="Project 4">
+        <div class="gallery-item-info">
+          <div class="gallery-item-type">Commercial Roof • 5000 sqft</div>
+          <div class="gallery-item-quote">"On time, to spec, professional." — Michael W.</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://via.placeholder.com/800x500?text=Complex+Roof" alt="Project 5">
+        <div class="gallery-item-info">
+          <div class="gallery-item-type">Complex Pitched Roof • Multiple Angles</div>
+          <div class="gallery-item-quote">"Outstanding craftsmanship & execution." — James A.</div>
+        </div>
+      </div>
     </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="prevGallery()">← Previous</button>
+      <button class="carousel-btn" onclick="nextGallery()">Next →</button>
+    </div>
+    <div class="carousel-dots" id="gallery-dots"></div>
   </section>
 
   <!-- OFFERS SECTION -->
   <section class="offers">
     <div class="container">
-      <h2>Current Offers</h2>
+      <h2>This Month's Offers</h2>
       <div class="offer-cards">
-        <div class="offer">💰 $0 Down • No Payments Financing</div>
-        <div class="offer">🔧 Up to 20% Off Roof Repair</div>
+        <div class="offer">💰 $0 Down • No Payments</div>
+        <div class="offer">🔧 20% Off Roof Repair</div>
         <div class="offer">🏆 GAF Master Elite Guarantee</div>
         <div class="offer">🔍 Unlimited Roof Inspections</div>
       </div>
@@ -926,27 +1209,8 @@
   <!-- FAQ SECTION -->
   <section class="faq">
     <div class="container">
-      <h2>Frequently Asked Questions</h2>
+      <h2>Questions?</h2>
       <div class="faq-grid" id="faq-grid"></div>
-    </div>
-  </section>
-
-  <!-- SERVICE AREAS -->
-  <section class="service-areas">
-    <div class="container">
-      <h2>Serving All of Los Angeles & San Gabriel Valley</h2>
-      <div class="areas-list">
-        <div>Pasadena</div>
-        <div>Altadena</div>
-        <div>Arcadia</div>
-        <div>Glendale</div>
-        <div>Claremont</div>
-        <div>Ontario</div>
-        <div>Pomona</div>
-        <div>South Pasadena</div>
-        <div>Sierra Madre</div>
-        <div>Monrovia</div>
-      </div>
     </div>
   </section>
 
@@ -955,18 +1219,16 @@
     <p><strong>Green Ladder Roofing</strong></p>
     <p>155 N Lake Ave, Pasadena, CA 91101</p>
     <p><a href="tel:6267846412">(626) 784-6412</a> • CSLB #1077296</p>
-    <p style="margin-top: 20px; color: #ccc; font-size: 0.9rem;">© 2013–2026 Green Ladder Roofing. All rights reserved.</p>
+    <p style="margin-top: 20px; color: #999; font-size: 0.85rem;">© 2013–2026 Green Ladder Roofing. All rights reserved.</p>
   </footer>
 
   <script>
-    // FORM NAVIGATION
     let currentStep = 1;
     const totalSteps = 5;
 
     document.querySelectorAll('.btn-next').forEach(btn => {
       btn.addEventListener('click', () => nextStep());
     });
-
     document.querySelectorAll('.btn-prev').forEach(btn => {
       btn.addEventListener('click', () => prevStep());
     });
@@ -985,7 +1247,7 @@
 
     function validateStep() {
       const step = document.querySelectorAll('.form-step')[currentStep - 1];
-      const inputs = step.querySelectorAll('input[required], select[required], textarea[required]');
+      const inputs = step.querySelectorAll('input[required], select[required]');
       for (let input of inputs) {
         if (!input.value.trim()) {
           alert('Please fill in all required fields');
@@ -998,19 +1260,15 @@
     function updateForm() {
       document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.form-step')[currentStep - 1].classList.add('active');
-
       document.querySelectorAll('.progress-dot').forEach((dot, idx) => {
         dot.classList.toggle('active', idx < currentStep);
       });
-
       window.scrollTo({ top: document.querySelector('.form-container').offsetTop - 50, behavior: 'smooth' });
     }
 
-    // FORM SUBMISSION
     document.getElementById('estimate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-
-      const formData = {
+      const data = {
         address: document.getElementById('address').value,
         city: document.getElementById('city').value,
         zipcode: document.getElementById('zipcode').value,
@@ -1021,49 +1279,38 @@
         timeline: document.getElementById('timeline').value,
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value,
-        sms_consent: document.getElementById('sms_consent').checked,
-        ai_disclosure: document.getElementById('ai_disclosure').checked
+        phone: document.getElementById('phone').value
       };
-
       try {
         const response = await fetch('/api/estimate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(data)
         });
-
         if (response.ok) {
-          const result = await response.json();
           document.getElementById('successMessage').classList.add('show');
           document.getElementById('estimate-form').style.display = 'none';
-          setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 500);
         } else {
-          showError('Unable to process estimate. Please try again.');
+          document.getElementById('errorMessage').textContent = 'Unable to process. Please try again.';
+          document.getElementById('errorMessage').classList.add('show');
         }
       } catch (error) {
-        showError('Network error. Please try again.');
+        document.getElementById('errorMessage').textContent = 'Network error. Please try again.';
+        document.getElementById('errorMessage').classList.add('show');
       }
     });
 
-    function showError(msg) {
-      const errorDiv = document.getElementById('errorMessage');
-      errorDiv.textContent = msg;
-      errorDiv.classList.add('show');
-    }
-
-    // LOAD REVIEWS
     async function loadReviews() {
       try {
         const response = await fetch('/api/reviews');
         const reviews = await response.json();
         const grid = document.getElementById('reviews-grid');
-        grid.innerHTML = reviews.map(review => `
+        grid.innerHTML = reviews.map(r => `
           <div class="review-card">
-            <div class="review-stars">${'★'.repeat(review.rating)}</div>
-            <div class="review-text">"${review.text}"</div>
-            <div class="review-author">— ${review.name}</div>
-            <div class="review-service">${review.service} • ${review.location}</div>
+            <div class="review-stars">${'★'.repeat(r.rating)}</div>
+            <div class="review-text">"${r.text}"</div>
+            <div class="review-author">— ${r.name}</div>
+            <div class="review-service">${r.service} • ${r.location}</div>
           </div>
         `).join('');
       } catch (error) {
@@ -1071,82 +1318,34 @@
       }
     }
 
-    // LOAD TEAM
     const teamMembers = [
-      {
-        name: 'David Reyes',
-        title: 'CEO',
-        bio: 'Born and raised in Pasadena. 10+ years hands-on roofing experience. Building on family legacy.',
-        img: 'https://via.placeholder.com/300x300?text=David+Reyes'
-      },
-      {
-        name: 'Justin Eckhart',
-        title: 'Sales & Growth Leader',
-        bio: 'Pasadena native, UCLA grad. Drives sales & operations. Focused on customer satisfaction.',
-        img: 'https://via.placeholder.com/300x300?text=Justin+Eckhart'
-      },
-      {
-        name: 'Eric Ramirez',
-        title: 'Production Manager',
-        bio: 'Oversees projects, crews, materials. Ensures smooth execution from day one to final sweep.',
-        img: 'https://via.placeholder.com/300x300?text=Eric+Ramirez'
-      },
-      {
-        name: 'Michael Padilla',
-        title: 'Project Manager',
-        bio: 'UCLA grad. Manages 100s of projects. Knows LA roofs inside and out. Clear communication.',
-        img: 'https://via.placeholder.com/300x300?text=Michael+Padilla'
-      },
-      {
-        name: 'Santiago Padilla',
-        title: 'Project Manager',
-        bio: 'Bilingual (English/Spanish). Sets clear plans, keeps timelines honest, photo updates daily.',
-        img: 'https://via.placeholder.com/300x300?text=Santiago+Padilla'
-      }
+      { name: 'David Reyes', title: 'CEO', bio: 'Pasadena native. 10+ years hands-on experience. Building on family legacy.' },
+      { name: 'Justin Eckhart', title: 'Sales & Growth', bio: 'UCLA grad. Drives growth & operations. Focused on excellence.' },
+      { name: 'Eric Ramirez', title: 'Production', bio: 'Oversees projects & crews. Ensures smooth execution & quality.' },
+      { name: 'Michael Padilla', title: 'Project Manager', bio: 'UCLA grad. Manages 100s of projects. Clear communication.' },
+      { name: 'Santiago Padilla', title: 'Project Manager', bio: 'Bilingual. Clear plans, honest timelines, daily updates.' }
     ];
 
     function loadTeam() {
       const grid = document.getElementById('team-grid');
-      grid.innerHTML = teamMembers.map(member => `
+      grid.innerHTML = teamMembers.map(m => `
         <div class="team-card">
-          <img src="${member.img}" alt="${member.name}">
-          <h3>${member.name}</h3>
-          <p class="title">${member.title}</p>
-          <p>${member.bio}</p>
+          <img src="https://via.placeholder.com/280x250?text=${m.name.replace(' ', '+')}" alt="${m.name}">
+          <h3>${m.name}</h3>
+          <p class="title">${m.title}</p>
+          <p>${m.bio}</p>
         </div>
       `).join('');
     }
 
-    // LOAD FAQ
     const faqItems = [
-      {
-        question: 'Do you serve my area?',
-        answer: 'Yes! We serve all of Los Angeles and San Gabriel Valley, from Pasadena to Pomona. Check the service areas map below or call us at (626) 784-6412.'
-      },
-      {
-        question: 'How accurate is the instant estimate?',
-        answer: 'Our AI-powered system uses satellite imagery and Google Cloud Vision to analyze your roof. Typical accuracy is within 10-15% of final quote. An in-person inspection may refine the estimate.'
-      },
-      {
-        question: 'What about financing?',
-        answer: 'Yes! We offer $0 down and no payment financing options. Ask about 0% financing for 12 months on approved projects.'
-      },
-      {
-        question: 'Do you handle insurance claims?',
-        answer: 'Absolutely. We work with all major insurance companies and can help guide you through the claims process. We document damage and provide all paperwork your insurer needs.'
-      },
-      {
-        question: 'What warranty do you provide?',
-        answer: 'We provide manufacturer warranties on all materials plus our own GAF Master Elite workmanship warranty. Most warranties cover 25+ years.'
-      },
-      {
-        question: 'Are you licensed and insured?',
-        answer: 'Yes. Green Ladder Roofing is fully licensed (CSLB #1077296) and fully insured with general liability and workers compensation.'
-      },
-      {
-        question: 'How quickly can you schedule an inspection?',
-        answer: 'We typically respond within 1 business hour of your estimate request. In emergencies, we can often schedule same-day or next-day inspections.'
-      }
+      { q: 'Do you serve my area?', a: 'Yes, all of LA/SG Valley. From Pasadena to Pomona. Call us to confirm.' },
+      { q: 'How accurate is the instant estimate?', a: 'Within 10-15% of final. An in-person inspection refines the range.' },
+      { q: 'What about financing?', a: 'Yes, $0 down with flexible payment options. Ask during your call.' },
+      { q: 'Do you handle insurance claims?', a: 'Absolutely. We guide & document everything for your insurer.' },
+      { q: 'What warranty do you offer?', a: 'Manufacturer + GAF Master Elite workmanship. 25+ years coverage.' },
+      { q: 'Are you licensed & insured?', a: 'Yes. CSLB #1077296. Full liability & workers comp.' },
+      { q: 'How quickly can you inspect?', a: 'Usually within 1 hour. Emergency? Same-day or next-day available.' }
     ];
 
     function loadFAQ() {
@@ -1154,12 +1353,10 @@
       grid.innerHTML = faqItems.map((item, idx) => `
         <div class="faq-item">
           <div class="faq-question" onclick="toggleAnswer(${idx})">
-            <span>${item.question}</span>
+            <span>${item.q}</span>
             <span class="faq-toggle">▼</span>
           </div>
-          <div class="faq-answer" id="answer-${idx}">
-            ${item.answer}
-          </div>
+          <div class="faq-answer" id="answer-${idx}">${item.a}</div>
         </div>
       `).join('');
     }
@@ -1171,7 +1368,6 @@
       toggle.classList.toggle('open');
     }
 
-    // GALLERY CAROUSEL
     let galleryIndex = 0;
     const galleryItems = document.querySelectorAll('.gallery-item');
 
@@ -1192,18 +1388,16 @@
     }
 
     function updateGalleryDots(n) {
-      const dotsContainer = document.getElementById('gallery-dots');
-      dotsContainer.innerHTML = Array.from(galleryItems).map((_, idx) => `
+      const container = document.getElementById('gallery-dots');
+      container.innerHTML = Array.from(galleryItems).map((_, idx) => `
         <div class="dot ${idx === n ? 'active' : ''}" onclick="showGalleryItem(${idx})"></div>
       `).join('');
     }
 
-    // INIT
     loadReviews();
     loadTeam();
     loadFAQ();
     updateGalleryDots(0);
   </script>
-
 </body>
 </html>
