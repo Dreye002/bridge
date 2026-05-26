@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLR Instant Estimate — Admin Dashboard</title>
+<style>
+:root {
+  --green-dk: #1f5132;
+  --green-md: #2d7745;
+  --green-50: #e8f5ed;
+  --gold: #d4a72c;
+  --red: #c53030;
+  --ink: #1a1a1a;
+  --ink-soft: #6a6a6a;
+  --bg: #f4f6f4;
+  --card: #ffffff;
+  --border: #e2e5e2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top nav */
+.topnav {
+  background: var(--green-dk);
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.brand { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; }
+.brand .gold { color: var(--gold); }
+.topnav .meta { font-size: 12px; opacity: 0.85; }
+
+/* Stats row */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  padding: 16px 20px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-soft); margin-bottom: 4px; font-weight: 600; }
+.stat .val { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+.stat .val.hot { color: var(--red); }
+.stat .val.warm { color: var(--gold); }
+.stat .val.green { color: var(--green-md); }
+
+/* Filters */
+.filters {
+  padding: 12px 20px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.filter {
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+  color: var(--ink-soft);
+}
+.filter.active { background: var(--green-dk); color: white; }
+.filter:hover:not(.active) { background: var(--green-50); color: var(--green-dk); }
+.search {
+  flex: 1;
+  min-width: 200px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+/* Estimate cards */
+.list { padding: 16px 20px 60px; max-width: 1200px; margin: 0 auto; }
+.estimate-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.estimate-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+  border-color: var(--green-md);
+}
+.ec-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+.ec-name { font-weight: 700; font-size: 16px; color: var(--ink); }
+.ec-tier {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.ec-tier.HOT { background: #fee; color: var(--red); }
+.ec-tier.WARM { background: #fef9e7; color: #806a00; }
+.ec-tier.COLD { background: #e8f0ff; color: #2c4f8f; }
+.ec-tier.contacted { background: var(--green-50); color: var(--green-dk); }
+.ec-tier.converted { background: #6dd6a8; color: white; }
+.ec-tier.lost { background: #d8d8d8; color: #4a4a4a; }
+
+.ec-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 600px) { .ec-row { grid-template-columns: 1fr; } }
+.ec-row strong { color: var(--ink); font-weight: 600; }
+.ec-concern { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-soft); font-style: italic; }
+.ec-concern::before { content: '"'; color: var(--green-md); font-size: 18px; font-weight: 800; margin-right: 4px; }
+.ec-concern::after { content: '"'; color: var(--green-md); font-size: 18px; font-weight: 800; margin-left: 4px; }
+
+.ec-flags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.flag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.flag.storm { background: #fff3cd; color: #7a5b00; }
+.flag.commercial { background: #e7f1ff; color: #1a4d8f; }
+.flag.insurance { background: #ffe0e0; color: var(--red); }
+
+/* Detail modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: white;
+  border-radius: 14px;
+  max-width: 720px;
+  width: 100%;
+  padding: 28px;
+  position: relative;
+  animation: slide 0.25s ease;
+}
+@keyframes slide { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal .close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+  line-height: 1;
+}
+.modal h2 { margin-bottom: 4px; font-size: 22px; }
+.modal .subtitle { color: var(--ink-soft); margin-bottom: 20px; font-size: 14px; }
+.modal-section { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.modal-section:last-of-type { border-bottom: none; }
+.modal-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--green-md);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.kv-grid { display: grid; grid-template-columns: 130px 1fr; gap: 8px 16px; font-size: 14px; }
+.kv-grid .k { color: var(--ink-soft); }
+.kv-grid .v { color: var(--ink); font-weight: 500; }
+.modal .estimate-big {
+  background: var(--green-50);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.modal .estimate-big .big { font-size: 28px; font-weight: 800; color: var(--green-dk); }
+.modal .narrative-box {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--ink-soft);
+  max-height: 250px;
+  overflow-y: auto;
+}
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn.primary { background: var(--green-md); color: white; }
+.btn.primary:hover { background: var(--green-dk); }
+.btn.secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+.btn.secondary:hover { background: var(--green-50); }
+.btn.danger { background: #fee; color: var(--red); }
+
+.contact-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.contact-actions a {
+  padding: 8px 14px;
+  background: var(--green-md);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.contact-actions a.tel { background: var(--green-dk); }
+.contact-actions a.email { background: var(--ink); }
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+}
+.empty .icon { font-size: 48px; margin-bottom: 12px; }
+.empty p { font-size: 15px; }
+
+.notes-area {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand">GLR <span class="gold">⚡</span> Estimate Admin</div>
+  <div class="meta" id="metaInfo">Loading…</div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="filters">
+  <span class="filter active" data-tier="all">All</span>
+  <span class="filter" data-tier="HOT">🔥 HOT</span>
+  <span class="filter" data-tier="WARM">⚠ WARM</span>
+  <span class="filter" data-tier="COLD">❄ COLD</span>
+  <span class="filter" data-status="pending_review">📥 New</span>
+  <span class="filter" data-status="contacted">📞 Contacted</span>
+  <span class="filter" data-status="converted">✅ Converted</span>
+  <input class="search" id="search" placeholder="Search by name, address, phone…">
+</div>
+
+<div class="list" id="list"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+let allEstimates = [];
+let currentFilter = { tier: 'all', status: null };
+let currentSearch = '';
+
+async function loadEstimates() {
+  try {
+    const resp = await fetch('/admin/estimates');
+    const data = await resp.json();
+    allEstimates = data.estimates || [];
+    document.getElementById('metaInfo').textContent = `${allEstimates.length} total · refreshed ${new Date().toLocaleTimeString()}`;
+    render();
+  } catch (e) {
+    document.getElementById('list').innerHTML = '<div class="empty"><div class="icon">⚠</div><p>Could not load estimates.</p></div>';
+  }
+}
+
+function renderStats() {
+  const today = Date.now() - 24 * 60 * 60 * 1000;
+  const thisWeek = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const hot = allEstimates.filter(e => e.lead_tier === 'HOT').length;
+  const warm = allEstimates.filter(e => e.lead_tier === 'WARM').length;
+  const today_count = allEstimates.filter(e => e.created_at > today).length;
+  const week_count = allEstimates.filter(e => e.created_at > thisWeek).length;
+  const converted = allEstimates.filter(e => e.status === 'converted').length;
+  const pipeline_value = allEstimates.filter(e => e.status === 'pending_review' || e.status === 'contacted').reduce((s, e) => s + (e.estimate_recommended || 0), 0);
+  const closed_value = allEstimates.filter(e => e.status === 'converted').reduce((s, e) => s + (e.estimate_recommended || 0), 0);
+
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="label">Today</div><div class="val">${today_count}</div></div>
+    <div class="stat"><div class="label">This Week</div><div class="val">${week_count}</div></div>
+    <div class="stat"><div class="label">🔥 Hot Pending</div><div class="val hot">${hot}</div></div>
+    <div class="stat"><div class="label">⚠ Warm</div><div class="val warm">${warm}</div></div>
+    <div class="stat"><div class="label">Pipeline</div><div class="val">$${(pipeline_value/1000).toFixed(0)}K</div></div>
+    <div class="stat"><div class="label">Closed</div><div class="val green">$${(closed_value/1000).toFixed(0)}K</div></div>
+  `;
+}
+
+function render() {
+  renderStats();
+  const list = document.getElementById('list');
+  let filtered = allEstimates.filter(e => {
+    if (currentFilter.tier !== 'all' && e.lead_tier !== currentFilter.tier) return false;
+    if (currentFilter.status && e.status !== currentFilter.status) return false;
+    if (currentSearch) {
+      const s = currentSearch.toLowerCase();
+      return (e.customer_name || '').toLowerCase().includes(s) ||
+             (e.property_address || '').toLowerCase().includes(s) ||
+             (e.customer_phone || '').toLowerCase().includes(s);
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="icon">📭</div><p>No estimates yet. Share <strong>http://localhost:8888/</strong> with your team.</p></div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(e => {
+    const dt = new Date(e.created_at);
+    const dtStr = dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const stormFlag = e.storm_opportunity ? '<span class="flag storm">⛈ NOAA storm</span>' : '';
+    const commercialFlag = (e.property_type === 'commercial' || (e.estimated_sqft || 0) > 4500) ? '<span class="flag commercial">🏢 Commercial</span>' : '';
+    const insuranceFlag = (e.urgency === 'insurance_claim' || e.budget_signal === 'insurance') ? '<span class="flag insurance">📋 Insurance</span>' : '';
+    const statusBadge = e.status && e.status !== 'pending_review' ? `<span class="ec-tier ${e.status}">${e.status}</span>` : '';
+
+    return `
+      <div class="estimate-card" onclick="showDetail('${e.id}')">
+        <div class="ec-top">
+          <div>
+            <div class="ec-name">${e.customer_name || '(no name)'} · $${(e.estimate_recommended || 0).toLocaleString()}</div>
+            <div style="font-size: 12px; color: var(--ink-soft); margin-top: 2px;">${dtStr}</div>
+          </div>
+          <div>
+            <span class="ec-tier ${e.lead_tier}">${e.lead_tier}</span>
+            ${statusBadge}
+          </div>
+        </div>
+        <div class="ec-row">
+          <div>📍 <strong>${e.property_address || '?'}</strong></div>
+          <div>🏠 ${(e.property_type || '?').replace(/_/g, ' ')} · ${e.roof_material || '?'} · ${(e.estimated_sqft || '?').toLocaleString ? e.estimated_sqft.toLocaleString() : e.estimated_sqft} sqft</div>
+          <div>📞 ${e.customer_phone || '?'} · ${e.customer_email || '?'}</div>
+        </div>
+        <div class="ec-flags">${stormFlag}${commercialFlag}${insuranceFlag}<span class="flag">→ ${e.routed_to || '?'}</span></div>
+        <div class="ec-concern">${(e.concerns_verbatim || '').slice(0, 200)}${(e.concerns_verbatim || '').length > 200 ? '…' : ''}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function showDetail(id) {
+  const e = allEstimates.find(x => x.id === id);
+  if (!e) return;
+  const noaa = e.noaa_storm_events ? JSON.parse(e.noaa_storm_events) : { events: [] };
+  const dt = new Date(e.created_at);
+
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>${e.customer_name}</h2>
+    <div class="subtitle">Submitted ${dt.toLocaleString()} · ${e.lead_tier} priority · ${(e.status || 'pending_review').replace('_', ' ')}</div>
+
+    <div class="contact-actions">
+      <a href="tel:${e.customer_phone}" class="tel">📞 Call</a>
+      <a href="sms:${e.customer_phone}">💬 Text</a>
+      <a href="mailto:${e.customer_email}" class="email">✉ Email</a>
+      <a href="https://maps.apple.com/?q=${encodeURIComponent(e.property_address || '')}" target="_blank">🗺 Maps</a>
+    </div>
+
+    <div class="estimate-big">
+      <div style="font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">Estimate Range</div>
+      <div class="big">$${(e.estimate_low || 0).toLocaleString()} – $${(e.estimate_high || 0).toLocaleString()}</div>
+      <div style="font-size: 13px; color: var(--ink-soft); margin-top: 4px;">Target: $${(e.estimate_recommended || 0).toLocaleString()} · ${e.skill_used}</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Property</h3>
+      <div class="kv-grid">
+        <div class="k">Address</div><div class="v">${e.property_address || '?'}</div>
+        <div class="k">Type</div><div class="v">${(e.property_type || '?').replace(/_/g, ' ')}</div>
+        <div class="k">Material</div><div class="v">${e.roof_material || '?'}</div>
+        <div class="k">Size</div><div class="v">${(e.estimated_sqft || '?').toLocaleString ? e.estimated_sqft.toLocaleString() : e.estimated_sqft} sqft${e.auto_detected_sqft ? ' (map-traced)' : ''}</div>
+        <div class="k">Age</div><div class="v">${e.roof_age_years || '?'} years</div>
+        <div class="k">Pitch / Stories</div><div class="v">${e.roof_pitch || '?'} · ${e.stories || '?'} stories</div>
+        <div class="k">Solar / Skylights</div><div class="v">${e.has_solar ? '☀ Solar' : ''} ${e.has_skylights ? '◰ Skylights' : ''} ${!e.has_solar && !e.has_skylights ? 'None' : ''}</div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>What the customer said</h3>
+      <div style="background: var(--bg); padding: 14px; border-radius: 10px; font-style: italic; line-height: 1.6;">"${e.concerns_verbatim}"</div>
+      <div style="margin-top: 10px; font-size: 13px; color: var(--ink-soft);">
+        <strong>Urgency:</strong> ${e.urgency || '?'} ·
+        <strong>Timeline:</strong> ${e.timeline || '?'} ·
+        <strong>Budget:</strong> ${e.budget_signal || '?'}
+      </div>
+    </div>
+
+    ${noaa.events.length > 0 ? `
+    <div class="modal-section">
+      <h3>⛈ NOAA Storm Events (potential insurance angle)</h3>
+      <div style="font-size: 13px;">${noaa.events.slice(0,5).map(ev => `<div style="margin-bottom: 4px;">• ${ev.EVENT_TYPE || '?'} on ${ev.BEGIN_DATE_TIME || '?'}</div>`).join('')}</div>
+    </div>` : ''}
+
+    <div class="modal-section">
+      <h3>AI Narrative (what the customer saw)</h3>
+      <div class="narrative-box">${e.estimate_narrative}</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>Internal Notes</h3>
+      <textarea class="notes-area" id="notesArea" placeholder="Add notes about this lead…">${e.notes || ''}</textarea>
+    </div>
+
+    <div class="modal-section">
+      <h3>Update Status</h3>
+      <div class="actions">
+        <button class="btn primary" onclick="updateStatus('${e.id}', 'contacted')">📞 Mark Contacted</button>
+        <button class="btn primary" onclick="updateStatus('${e.id}', 'converted')">✅ Mark Converted</button>
+        <button class="btn danger" onclick="updateStatus('${e.id}', 'lost')">✗ Lost</button>
+        <button class="btn secondary" onclick="updateStatus('${e.id}', 'notes_only')">💾 Save Notes</button>
+      </div>
+    </div>
+  `;
+  modal.classList.add('show');
+}
+
+async function updateStatus(id, action) {
+  const notes = document.getElementById('notesArea').value;
+  try {
+    const resp = await fetch(`/admin/estimate/${id}/action`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, notes })
+    });
+    if (resp.ok) {
+      closeModal();
+      loadEstimates();
+    } else {
+      alert('Failed: ' + resp.status);
+    }
+  } catch (e) {
+    alert('Network error: ' + e.message);
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+// Filter binding
+document.querySelectorAll('.filter').forEach(f => {
+  f.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+    f.classList.add('active');
+    if (f.dataset.tier) {
+      currentFilter = { tier: f.dataset.tier, status: null };
+    } else if (f.dataset.status) {
+      currentFilter = { tier: 'all', status: f.dataset.status };
+    }
+    render();
+  });
+});
+document.getElementById('search').addEventListener('input', (e) => {
+  currentSearch = e.target.value;
+  render();
+});
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') closeModal();
+});
+
+// Initial load + refresh every 30s
+loadEstimates();
+setInterval(loadEstimates, 30000);
+</script>
+
+</body>
+</html>
